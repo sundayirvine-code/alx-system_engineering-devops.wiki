@@ -42,7 +42,7 @@ Some common examples of expressions that can be used with the test operator incl
 - checking if a file or directory exists:
   `[ -e /path/to/file ]` or `test -e /path/to/file`  
 - checking if a variable is set:  
-  `[ -n "$var" ] or `test -n "$var"`  
+  `[ -n "$var" ]` or `test -n "$var"`  
 - checking if a sting is equal to another string:  
   `[ "$string1" = "$string2" ]` or `test "$string1" = "$string2"`  
 
@@ -61,4 +61,33 @@ fi
 #+ to prevent an error message should one of the variables be empty.
 #  (The prepended "X" characters cancel out.)
 ```
+### 3. Arithmetic operators:
+- `+` for addition
+- `-` for subtraction
+- `*` for multiplication
+- `/` for division
+- `%` for modulus: returns the remainder of an integer division operation)
+  ```
+  bash$ expr 5 % 3
+  2
+  ```
+- `**` for exponentiation
+  ```
+  let "z=5**3"    # 5 * 5 * 5
+  echo "z = $z"   # z = 125
+  ```
+### 4. Comparison operators:
+
+- `-eq` for equal to
+- `-ne` for not equal to
+- `-lt` for less than
+- `-le` for less than or equal to
+- `-gt` for greater than
+- `-ge` for greater than or equal to  
+
+### 5. Logical operators:
+
+- `&&` for logical AND
+- `||` for logical OR
+- `!` for logical NOT
 
