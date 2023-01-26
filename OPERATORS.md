@@ -25,3 +25,40 @@ In this example, `result` will be assigned with 15 after this operation.
 
 It's worth noting that in bash the spaces around the `=` sign are important. For example, `x = 5` will not assign 5 to x , but it will throw an error.  
 
+### 2. TEST OPERATOR `[`
+Also known as the test command or the `[` command.  
+It is used to evaluate an expression and determine if it is true or false.  
+It is typically used in conditional statements, such as if/then/else statements or while loops to control the flow of the script.  
+It takes the following basic form.  
+```
+[ expression ]
+```  
+or  
+```
+test expression
+```  
+The expression can be any combination of values, variables, and operators that evaluate to either true or false.  
+Some common examples of expressions that can be used with the test operator include:
+- checking if a file or directory exists:
+  `[ -e /path/to/file ]` or `test -e /path/to/file`  
+- checking if a variable is set:  
+  `[ -n "$var" ] or `test -n "$var"`  
+- checking if a sting is equal to another string:  
+  `[ "$string1" = "$string2" ]` or `test "$string1" = "$string2"`  
+
+The test operator returns an exit status of 0 if the expression is true, and 1 if the expression is false.  
+This exit status can be used in a conditional statement such as if statement, to control the flow of the script.  
+Spaces are required around the `=` sign when using the test operator to check string equality.  
+```
+#   =  as a test operator
+
+if [ "$string1" = "$string2" ]
+then
+   command
+fi
+
+#  if [ "X$string1" = "X$string2" ] is safer,
+#+ to prevent an error message should one of the variables be empty.
+#  (The prepended "X" characters cancel out.)
+```
+
