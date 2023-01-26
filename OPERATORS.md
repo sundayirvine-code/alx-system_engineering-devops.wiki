@@ -84,6 +84,21 @@ fi
 - `-le` for less than or equal to
 - `-gt` for greater than
 - `-ge` for greater than or equal to  
+  Example:  
+  ```
+  if [ $a -lt $b ] && [ $a -gt 10 ]
+  then 
+    echo "a is less than b and greater than 10"
+  fi
+  ```
+You can also use test command with these operators instead of using []
+Example:  
+```
+if test $a -lt $b -a $a -gt 10
+then
+  echo "a is less than b and greater than 10"
+fi
+```
 
 ### 5. Logical operators:
 
