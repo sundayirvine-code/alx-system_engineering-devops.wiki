@@ -61,7 +61,7 @@ fi
 #+ to prevent an error message should one of the variables be empty.
 #  (The prepended "X" characters cancel out.)
 ```
-### 3. Arithmetic operators:
+### 3. ARTHMETIC OPERATORS:
 - `+` for addition
 - `-` for subtraction
 - `*` for multiplication
@@ -76,7 +76,7 @@ fi
   let "z=5**3"    # 5 * 5 * 5
   echo "z = $z"   # z = 125
   ```
-### 4. Comparison operators:
+### 4. COMPARISON OPERATORS:
 
 - `-eq` for equal to
 - `-ne` for not equal to
@@ -100,7 +100,7 @@ then
 fi
 ```
 
-### 5. Logical operators:
+### 5. LOGICAL OPERATORS:
 
 - `&&` for logical AND
 - `||` for logical OR
