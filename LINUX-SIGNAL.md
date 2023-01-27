@@ -3,8 +3,10 @@ There are two types of signals:
 - Maskable: signals which can be changed or ignored by the user e.g. `Ctrl + C`.
 - Non - Maskable: Signals which cannot be changed or ignored by the user. This typically occur when a user is signaled for non-recoverable hardware errors.
 
-### SIGNAL LIST
+### SIGNAL LIST  
+
 The table below contains some common signals and their associated meanings.  
+
 | signal | Description |
 ------------------------
 |        |             |
