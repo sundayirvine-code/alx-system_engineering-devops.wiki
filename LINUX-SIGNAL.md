@@ -7,6 +7,12 @@ There are two types of signals:
 
 The table below contains some common signals and their associated meanings.  
 
-| signal | Description |
-------------------------
-|        |             |
+| SIGNAL | DESCRIPTION |
+| --- | --- |
+| SIGHUP | Hang-up detected on controlling terminal or death of controlling process. |
+| SIGINT | Issued if the user sends an interrupt signal (Ctrl + C).|
+| SIGQUIT | Issued if the user sends a quit signal (Ctrl + D). |
+| SIGFPE | Issued if an illegal mathematical operation is attempted. |
+| SIGKILL | If a process gets this signal, it must quit immediately and will not perform any clean-up operations. |
+| SIGTERM | Software termination signal (sent kill by default). |
+| SIGALRM | Alarm clock signal (used for timers). |
