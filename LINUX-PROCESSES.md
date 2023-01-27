@@ -77,5 +77,3 @@ We have used the global variable `environ` to access all the environment variabl
 
 The above code prints the whole environment list to stdout andused the `getenv` to get the `USER` environment variable and `setenv` to change its value.
 
-
-### HOW TO SET AND GET ENVIRONMENT VARIABLES IN C
