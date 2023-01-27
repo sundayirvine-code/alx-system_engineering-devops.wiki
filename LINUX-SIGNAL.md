@@ -15,4 +15,12 @@ The table below contains some common signals and their associated meanings.
 | SIGFPE | Issued if an illegal mathematical operation is attempted. |
 | SIGKILL | If a process gets this signal, it must quit immediately and will not perform any clean-up operations. |
 | SIGTERM | Software termination signal (sent kill by default). |
-| SIGALRM | Alarm clock signal (used for timers). |
+| SIGALRM | Alarm clock signal (used for timers). |  
+
+When executed on the terminal, the command 
+
+```
+man 7 signal
+```
+
+shows a complete table with summary of the meaning of each signal.
