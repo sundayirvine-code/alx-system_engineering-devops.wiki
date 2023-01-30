@@ -91,12 +91,13 @@ To switch from one virtual console to another, press `Alt + F1` through `Alt + F
 
 ### NAVIGATION  
 Navigating the file system in the Linux command line can be done using the following basic commands:
-- `ls` - List the contents of a directory.
+- `ls` - List the contents of a directory. By default the current working directory.
 - `cd` - Change the current working directory.
 - `pwd` - Print the current working directory.
 - `..` - Parent directory (go up one directory level).
 - `.` - Current directory (stay in the same directory).
-- `/` - Root directory (go to the top-level directory).  
+- `/` - Root directory (go to the top-level directory).
+- `~` - shorthand for the home directory of the current user.  
 Example usage:  
 ```
 $ pwd
@@ -112,6 +113,43 @@ $ pwd
 $ cd /
 $ pwd
 /
-```
+$ cd ~
+$ pwd
+/home/user
+```    
+Like windows, a Unix-like operating system such as Linux organizes files in a hierarchical directory structure. i.e. a tree like pattern of directories which may contain files and other directories.  
+The first directory is the `root` directory.  
+Windows has a separate filesystem tree for each storage device whereas Unix-like operating systems have a single filesystem tree regardless of how many devices are attached to the computer.  
+The storage devices are mounted(attached) at various points on the tree according to the whims of the system admin.  
+At any given time we are inside a single directory, we can see the files and sub directories  contained in the directory and the pathway to the directory above us. (`parent directory`)  
+The directory we are currently standing in is called the `current working directory`.  
+When we first log in to our system/ start our terminal emulator session, our current working directory is set to our `home directory`.  
+Each user account is given it's own home directory and its the only place a regular user is allowed to write files.  
+##### PATHNAME  
+A pathname is a string of characters that specify the location of a file or directory in a file system.  
+We specify pathnames in one of two ways:  
+- Absolute path name: Begins with the root directory and follows the 
+  tree branch by branch until the path to the desired directory/ file 
+  is completed. e.g. `/home/user/documents/file.txt`. The root is represented by the lading slash in the pathname.
+- Relative pathname: specifies the location of a file or directory 
+  starting with(relative to) the current working directory.  if the 
+  current working directory is `/home/user/documents`, then 
+  `file.txt` is a relative path name for the file 
+  `/home/user/documents/file.txt`.  
+In general if we don't specify a pathname to something, the working directory is assumed.  
+
+##### SHORTCUTS  
+- `cd` - changes the working directory to your home directory. 
+- `cd -` - changes the working directory to the previous working directory.
+- `cd ~ user_name` - changes the working directory to the home directory of the specified user. (user_name).  
+
+Filenames that begin with a period character are hidden. This means that `ls` will not list them until you specify `ls -a`.  
+When your account was created, several hidden files were placed in your home directory to configure things for your account. Some applications place configuration settings in your home directory as hidden files.  
+Filenames and commands in Linux are case sensitive.  
+Linux has no concept of a file extension like other operating systems. The contents and purpose of a file are determined by other means.
+Do not embed spaces in filenames.  
+Limit the punctuation characters in filenames to period, dash, and underscore.
+  
+
 
 
