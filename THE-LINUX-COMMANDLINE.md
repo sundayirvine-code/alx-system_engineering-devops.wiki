@@ -211,6 +211,8 @@ When using the long format, each file or directory is displayed on a separate li
 - Modification time: The date and time the file was last modified.
 - File name: The name of the file or directory.
 
+![ls -l](https://user-images.githubusercontent.com/86722164/215476631-077062fb-0fc1-4268-b3ed-8094c5e478d3.PNG)  
+
 ![ls -l](https://user-images.githubusercontent.com/86722164/215475955-b099cb06-4999-472b-be2b-657153771ab1.PNG)  
 
 
