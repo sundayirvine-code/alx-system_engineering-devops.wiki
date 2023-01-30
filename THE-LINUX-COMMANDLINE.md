@@ -283,6 +283,31 @@ The Linux file system is organized into a hierarchical tree structure, with the 
 - `/sbin` - Contains system-level binary executable files.
 - `/tmp` - Contains temporary files that are automatically deleted when the system reboots.
 - `/usr` - Contains user-level files, including executables, libraries, and documentation.
-- `/var` - Contains variable data files, such as logs, databases, and backups.
+- `/var` - Contains variable data files, such as logs, databases, and backups.  
 
+### MANIPULATING FILES AND DIRECTORIES  
+Since the shell uses filenames so much, it provides special characters to help us rapidly specify a group of filenames.  
+These special characters are called `wild cards`.  
+Using wild cards allows us to select filenames based on patterns of characters.  
+Examples:  
+- `*` - matches any number characters  
+  `ls *.txt` - lists all files ending with .txt  
+- `?` - matches a single character.  
+  `file?.txt` - matches files like file1.txt  
+- `[ ]` - matches a range of characters  
+  `file[0-9].txt` matches files file0.txt, file1.txt, etc.
+- `[! ]` - matches any character that is not in the specified range.   
+  `file[!0-9].txt` matches files filea.txt, fileb.txt, etc.  
+- `{ }` matches one of a set of characters separated by a comma.   
+  `file{1,2,3}.txt` matches files file1.txt, file2.txt, file3.txt.  
+- `[[:class:]]` - matches a character that is a member of the 
+   specified class  
+   the most commonly used character classes in Linux:
+  - `[:alnum:]` matches any alphanumeric character.
+  - `[:alpha:]` matches any alphabetical character.
+  - `[:digit:]` matches any digit.
+  - `[:lower:]` matches any lowercase character.
+  - `[:upper:]` matches any uppercase character.
+  - `[:punct:]` matches any punctuation character.
+  - `[:space:]` matches any whitespace character.
 
