@@ -200,10 +200,18 @@ File modification time, also known as `mtime`, is the time when a file's content
 In general, file modification time changes more frequently than file creation time and is often used to determine the "freshness" of a file. On some file systems, file creation time is not preserved when a file is copied, moved, or backed up, making file modification time a more reliable indicator of a file's history.  
 
 #### THE LONG FORMAT  
-It contains a great deal of useful information.  
-The long listing fields include:  
+Also known as the detailed format for the `ls` command.  
+It provides additional information about each file or directory in the output. It is specified using the `-l` option.  
+When using the long format, each file or directory is displayed on a separate line and the following fields are shown for each:  
+- Permissions/ Access rights: Specifies the read, write, and execute permissions for the file's owner, group, and others.
+- Number of links: Indicates the number of hard links to the file.
+- Owner name: The username of the file's owner.
+- Group name: The name of the group that owns the file.
+- Size: The size of the file in bytes.
+- Modification time: The date and time the file was last modified.
+- File name: The name of the file or directory.
 
-
+![ls -l](https://user-images.githubusercontent.com/86722164/215475955-b099cb06-4999-472b-be2b-657153771ab1.PNG)  
 
 
 
