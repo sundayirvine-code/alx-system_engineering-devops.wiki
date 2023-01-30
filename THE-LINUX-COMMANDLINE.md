@@ -73,5 +73,45 @@ For example, in the Gnome Terminal, you can turn mouse focus on and off by press
 Double clicking on a word copies it and pressing the middle mouse button will cause the text to be pasted at the cursor location.  
 `Ctrl + C` & `Ctrl + V` don't perform copy and paste in the terminal window. They have different meanings that were assigned to them before the release of Ms Windows.  
 `Ctrl + C` is used to interrupt or terminate the current process, while `Ctrl + V` is used to insert a control character into the terminal.   
-To copy and paste text in the terminal, you typically use keyboard shortcuts or mouse operations. For example, you can use Ctrl + Shift + C to copy selected text and Ctrl + Shift + V to paste the text from the clipboard. 
+To copy and paste text in the terminal, you typically use keyboard shortcuts or mouse operations. For example, you can use Ctrl + Shift + C to copy selected text and Ctrl + Shift + V to paste the text from the clipboard.   
+
+To end a terminal session, you can use one of the following methods:  
+- Close the terminal window - Click the close button on the terminal window to close the session.
+- Log out of the shell - Type `exit` at the command prompt and press `Enter`. This will log you out of the shell and close the terminal session.
+- Terminate the shell process - Press `Ctrl + D` at the command prompt to terminate the shell process and close the terminal session.  
+Even if the terminal is closed, several terminal sessons continue running behind the graphical desktop. We can access these sessions called virtual consoles by pressing `Ctrl + Alt + F1` through `Ctrl + Alt + F6` on most Linux distributions.  
+When a session is accessed, it presents a login prompt into which we enter our username and password.  
+To switch from one virtual console to another, press `Alt + F1` through `Alt + F6`. On most systems we can return the graphical desktop by `Alt + F7`   
+
+### SIMPLE COMMANDS  
+- `date`: Displays current date and time. 
+- `cal`: Display the calendar of the current month
+- `df`: Displays the amount of free space on your disk drives
+- `free`: Displays the amount of free memory
+
+### NAVIGATION  
+Navigating the file system in the Linux command line can be done using the following basic commands:
+- `ls` - List the contents of a directory.
+- `cd` - Change the current working directory.
+- `pwd` - Print the current working directory.
+- `..` - Parent directory (go up one directory level).
+- `.` - Current directory (stay in the same directory).
+- `/` - Root directory (go to the top-level directory).  
+Example usage:  
+```
+$ pwd
+/home/user
+$ ls
+Documents  Pictures  Music
+$ cd Documents
+$ pwd
+/home/user/Documents
+$ cd ..
+$ pwd
+/home/user
+$ cd /
+$ pwd
+/
+```
+
 
