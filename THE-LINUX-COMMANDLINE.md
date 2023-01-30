@@ -23,7 +23,8 @@ The shell prompt is the character or strings of characters displayed by the shel
 
 ```
 username@hostname:~$ 
-```
+```  
+If the first character of the prompt is a pound sign `#` rather than a dollar sign `$`, the terminal session has superuser privileges. This means we are either logged in as the root user or we have selected a terminal emulator that provides superuser (administrative) privileges.  
 The prompt can be customized by changing environment variables like PS1(for bash shell) in the shell profile configuration.  
 Follow the steps below:  
 1. Open the sell profile configuration file  
@@ -48,4 +49,29 @@ Follow the steps below:
 5. The new prompt should now be displayed in the terminal.   
 
 Note: The format of the prompt string is specified using special escape sequences, such as \w for the current working directory, \u for the username, etc.  
+
+In the Linux terminal, you can move the cursor in the command line using the following keyboard shortcuts:
+
+#### CURSOR MOVEMENTS
+
+- `Left arrow` - Move the cursor one character to the left.
+- `Right arrow` - Move the cursor one character to the right.
+- `Ctrl + A` - Move the cursor to the beginning of the line.
+- `Ctrl + E` - Move the cursor to the end of the line.
+- `Ctrl + U` - Delete the text from the cursor to the beginning of the line.
+- `Ctrl + K` - Delete the text from the cursor to the end of the line.
+- `Ctrl + W` - Delete the word to the left of the cursor.
+- `Alt + B` - Move the cursor one word to the left.
+- `Alt + F` - Move the cursor one word to the right.
+- `Up arrow` & `Down arrow` - provides command history  
+
+Most Linux distributions remember the last 1,000 commands by default.   
+
+#### MICE & FOCUS  
+In a terminal, the mouse focus refers to whether the mouse cursor is active and can be used to select and paste text. Some terminal emulators allow you to turn the mouse focus on and off using a keyboard shortcut or a menu option.  
+For example, in the Gnome Terminal, you can turn mouse focus on and off by pressing Ctrl + Shift + M. When mouse focus is on, you can use the mouse to select text, copy it to the clipboard, and paste it into the terminal. When mouse focus is off, the mouse cursor is inactive and you cannot use it to select or paste text.  
+Double clicking on a word copies it and pressing the middle mouse button will cause the text to be pasted at the cursor location.  
+`Ctrl + C` & `Ctrl + V` don't perform copy and paste in the terminal window. They have different meanings that were assigned to them before the release of Ms Windows.  
+`Ctrl + C` is used to interrupt or terminate the current process, while `Ctrl + V` is used to insert a control character into the terminal.   
+To copy and paste text in the terminal, you typically use keyboard shortcuts or mouse operations. For example, you can use Ctrl + Shift + C to copy selected text and Ctrl + Shift + V to paste the text from the clipboard. 
 
