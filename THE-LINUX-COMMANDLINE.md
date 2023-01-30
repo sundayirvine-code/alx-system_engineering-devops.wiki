@@ -156,8 +156,8 @@ Limit the punctuation characters in filenames to period, dash, and underscore.
 ### EXPLORING THE SYSTEM  
 - `ls` - With it we can see directory contents and determine a variety of important file and directory attributes.  
 Examples:  
-   `ls` - list the contents of the current working directory.  
-   `ls /usr` - we can specify the directory to list.
+   `ls` - list the contents of the current working directory.   
+   `ls /usr` - we can specify the directory to list.  
    `ls ~ /usr` - we can specify multiple directories. The user's home    
    directory `~` and the `/usr` direcory.  
 We can change the output format to reveal more detail.  
@@ -182,7 +182,29 @@ command options are case sensitive
 
 | OPTION | LONG OPTION | DESCRIPTION |
 |----|----|----|
-|    |    |
+|  -a  |  --all  | list all files including hidden files |
+| -A | --almost-all | list all contents except current & parent directory |
+| -d | --directory | used in conjunction with `l` option to see the details bout the directory rather than its contents |
+| -F | --classify | Will append an indicator character to the end of each listed name e.g. `/` if the name is a directory. |
+| -h | --h-readable | In long format listings, display file sizes in human readable format rather than in bytes |
+| -l | | Display the results in long format |
+| -r | --reverse | Display results in reverse order. Normally, ls displays results in ascending alphabetic order. |
+| S | | sort results by file size |
+| -t | | sort results by modification time |
+| -ct | | sorts the output of the `ls` command by file creation time |  
+
+File creation time and file modification time are different concepts in a file system.
+
+File creation time, also known as `birth time`, is the time when a file was first created on the file system.
+File modification time, also known as `mtime`, is the time when a file's content or metadata was last changed.
+In general, file modification time changes more frequently than file creation time and is often used to determine the "freshness" of a file. On some file systems, file creation time is not preserved when a file is copied, moved, or backed up, making file modification time a more reliable indicator of a file's history.  
+
+#### THE LONG FORMAT  
+It contains a great deal of useful information.  
+The long listing fields include:  
+
+
+
 
 
   
