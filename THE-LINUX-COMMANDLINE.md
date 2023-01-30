@@ -212,11 +212,28 @@ When using the long format, each file or directory is displayed on a separate li
 - File name: The name of the file or directory.
 
 ![ls -l](https://user-images.githubusercontent.com/86722164/215476631-077062fb-0fc1-4268-b3ed-8094c5e478d3.PNG)  
+`-` indicates a file while `d` indicates directory in the permission field.  
 
-![ls -l](https://user-images.githubusercontent.com/86722164/215475955-b099cb06-4999-472b-be2b-657153771ab1.PNG)  
+#### DETERMINING FILE TYPE  
+Filenames in Linux are not required to reflect the file's contents. The `file` command is used to determine a file's type. When invoked, the command will print a brief description of the file's contents.
 
+![ls -l](https://user-images.githubusercontent.com/86722164/215478610-2020f9ee-f160-4515-9b44-23c6eb233e4c.PNG)  
 
-
+#### VIEWING FILE CONTENTS  
+Throughout our Linux system, there are many files that contain human readable text. Text is a simple one-to-one mapping of characters to numbers. Each character translating to one byte of data.  
+The reason for examining files is because many of them contain system settings called `configuration files`, are stored in text format. Being able tor read them gives insight about how the system works. Also, some of the programs that the system uses called `scripts` are stored in this format too.  
+1. `cat` - It displays the contents of the file in the terminal.
+   ```
+   cat file.txt
+```  
+2. `head` - Displays the first few lines of a file.  
+   ```
+   head -n 5 file.txt
+   ```  
+3. `tail` - Displays the last few lines of a file.  
+   ```
+   tail -n 5 file.txt
+   ```  
   
 
 
