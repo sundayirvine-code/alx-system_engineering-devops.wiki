@@ -222,19 +222,67 @@ Filenames in Linux are not required to reflect the file's contents. The `file` c
 #### VIEWING FILE CONTENTS  
 Throughout our Linux system, there are many files that contain human readable text. Text is a simple one-to-one mapping of characters to numbers. Each character translating to one byte of data.  
 The reason for examining files is because many of them contain system settings called `configuration files`, are stored in text format. Being able tor read them gives insight about how the system works. Also, some of the programs that the system uses called `scripts` are stored in this format too.  
-1. `cat` - It displays the contents of the file in the terminal.  
+1. `cat` - It displays the contents of the file in the terminal. 
+ 
    ```
    cat file.txt
    ```  
-2. `head` - Displays the first few lines of a file.  
+2. `head` - Displays the first few lines of a file. 
+ 
    ```
    head -n 5 file.txt
    ```  
 3. `tail` - Displays the last few lines of a file.  
+
    ```
    tail -n 5 file.txt
    ```  
-  
+4. `more` - Similar to `less` but is less flexible and less powerful  
+   
+   ```
+   more file.txt
+   ```  
+5. `less` -  allows you to view the contents of a file one page at a time.  
 
+   ```
+   less file.txt
+   ```
+Less allows us to scroll up and down through a multi page file.  
+To exit `less` press `q`.    
+There are other commands, like `sed`, `awk`, and `grep` that can also be used for this purpose, but they are more advanced and can be used for more complex tasks.  
+
+##### COMMANDS USED WITH LESS  
+- Page down: Press the `Space` key to move one page down in the file.
+- Page up: Press the `b` key to move one page up in the file.
+- Line down: Press the `Down arrow key` to move one line down in the file.
+- Line up: Press the `Up arrow key` to move one line up in the file.
+- Search: Press the `/` key to search for a string in the file. For example:  
+   ```
+   /search_string
+   ```  
+- `n`: Search for the next occurrence of search_string
+- `1G` / `g`: Move to the beginning of a text file.
+- `g`: Move to the end of a text file.
+- Quit: Press the `q` key to exit less.
+- Help: Press the `h` key to access the help menu.  
+
+Less falls into a class of programs called `pagers` i.e. programs that allow the easy viewing of long text documents in a page by page manner.  
+
+### DIRECTORIES IN THE LINUX SYSTEM  
+The Linux file system is organized into a hierarchical tree structure, with the root directory `(/)` at the top and various subdirectories below it. Some of the common directories in the Linux system include:  
+- `/bin` - Contains binary executable files that are used by the system and users.
+- `/boot` - Contains the files needed to boot the system, including the kernel, boot loader, and system configuration files.
+- `/dev` - Contains device files, which represent hardware devices and system resources. Here is where the Kernel maintains a list of all devices it understands.
+- `/etc` - Contains configuration files for the system and applications. e.g. the `/etc/passwd` file contains a list of user accounts.
+- `/home` - Contains the home directories for individual users.
+- `/lib` - Contains library files that are used by the system and applications.
+- `/media` - Contains mount points for removable media, such as CDs and USB drives.
+- `/mnt` - Contains mount points for file systems that are temporarily mounted.
+- `/opt` - Contains optional software packages that are not part of the core system.
+- `/root` - The home directory for the root user.
+- `/sbin` - Contains system-level binary executable files.
+- `/tmp` - Contains temporary files that are automatically deleted when the system reboots.
+- `/usr` - Contains user-level files, including executables, libraries, and documentation.
+- `/var` - Contains variable data files, such as logs, databases, and backups.
 
 
