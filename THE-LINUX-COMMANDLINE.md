@@ -222,10 +222,10 @@ Filenames in Linux are not required to reflect the file's contents. The `file` c
 #### VIEWING FILE CONTENTS  
 Throughout our Linux system, there are many files that contain human readable text. Text is a simple one-to-one mapping of characters to numbers. Each character translating to one byte of data.  
 The reason for examining files is because many of them contain system settings called `configuration files`, are stored in text format. Being able tor read them gives insight about how the system works. Also, some of the programs that the system uses called `scripts` are stored in this format too.  
-1. `cat` - It displays the contents of the file in the terminal.
+1. `cat` - It displays the contents of the file in the terminal.  
    ```
    cat file.txt
-```  
+   ```  
 2. `head` - Displays the first few lines of a file.  
    ```
    head -n 5 file.txt
