@@ -149,6 +149,42 @@ Filenames and commands in Linux are case sensitive.
 Linux has no concept of a file extension like other operating systems. The contents and purpose of a file are determined by other means.
 Do not embed spaces in filenames.  
 Limit the punctuation characters in filenames to period, dash, and underscore.
+
+
+***
+
+### EXPLORING THE SYSTEM  
+- `ls` - With it we can see directory contents and determine a variety of important file and directory attributes.  
+Examples:  
+   `ls` - list the contents of the current working directory.  
+   `ls /usr` - we can specify the directory to list.
+   `ls ~ /usr` - we can specify multiple directories. The user's home    
+   directory `~` and the `/usr` direcory.  
+We can change the output format to reveal more detail.  
+`ls -l` - change the output to long format.
+
+##### OPTIONS AND ARGUMENTS  
+Commands are often followed by one or more options that modify their behavior and further by one or more arguments(items upon which the command acts).  
+Options are also called `flags` and are usually single letters preceded by a hyphen `-` or words(long options) preceded by two dashes `--`.    
+Arguments can be filenames, directories, numbers or other data.  
+Syntax:   
+```
+command [options] [arguments]
+```  
+Examples:
+`ls -a`, `ls --all`   
+many commands allow multiple short options to be strung together  
+Example: 
+`ls -lt` 
+`l` option produces long format  
+`t` option sorts the results by files modification time  
+command options are case sensitive  
+
+| OPTION | LONG OPTION | DESCRIPTION |
+|----|----|----|
+|    |    |
+
+
   
 
 
