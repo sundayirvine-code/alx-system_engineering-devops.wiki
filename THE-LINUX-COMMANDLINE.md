@@ -27,22 +27,25 @@ username@hostname:~$
 The prompt can be customized by changing environment variables like PS1(for bash shell) in the shell profile configuration.  
 Follow the steps below:  
 1. Open the sell profile configuration file  
-```
-nano ~/.bashrc
-```  
+   ```
+   nano ~/.bashrc
+   ```  
 2. Add the following line to the file  
-```
-export PS1="<new_prompt_string>"
-``` 
-Where `<new_prompt_string>` is the string you want to use as your prompt. For example, to change the prompt to display the current directory, you can use the following line:  
-```
-export PS1="\w $ "
-```  
+   ```
+   export PS1="<new_prompt_string>"
+   ``` 
+   Where `<new_prompt_string>` is the string you want to use as your 
+   prompt. For example, to change the prompt to display the current 
+   directory, you can use the following line:  
+   ```
+   export PS1="\w $ "
+   ```  
 3. Save and close file by pressing `Ctrl + X` to exit the `nano` text editor, then pressing `Y` to confirm that you want to save the changes, and finally pressing `Enter` to save the file with its current name.  
 4. Reload the shell profile by running the following command:  
-```
-source ~/.bashrc
-```  
+   ```
+   source ~/.bashrc
+   ```  
 5. The new prompt should now be displayed in the terminal.   
 
-Note: The format of the prompt string is specified using special escape sequences, such as \w for the current working directory, \u for the username, etc.
+Note: The format of the prompt string is specified using special escape sequences, such as \w for the current working directory, \u for the username, etc.  
+
