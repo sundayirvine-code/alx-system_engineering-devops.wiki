@@ -43,14 +43,14 @@ All computers on a home LAN can communicate directly with each other but must go
 - Personal Area Network: A network that surrounds an individual. A 
   wireless PAN (WPAN) might be created between Bluetooth devices.
 - Storage Area Network: Connects servers to data storage devices 
-  through technology like [Fibre Channel] 
-  (https://www.lifewire.com/definition-of-fibre-channel-816326).
+  through technology like 
+[Fibre Channel](https://www.lifewire.com/definition-of-fibre-channel-816326).
 - System Area Network (also called Cluster Area Network, or CAN): 
   Links high-performance computers with high-speed connections in a 
   cluster configuration.
 - Passive Optical Local Area Network: A POLAN serves fiber by using 
-  fiber optic splitters to allow a single [optical fiber] 
-  (https://www.lifewire.com/fiber-optic-cable-817874) to serve 
+  fiber optic splitters to allow a single
+[optical fiber](https://www.lifewire.com/fiber-optic-cable-817874) to serve 
   multiple devices.  
 
 ![NET](https://user-images.githubusercontent.com/86722164/216004620-784e8bdd-f7a8-4ad0-9363-52812c2f599e.PNG)  
@@ -82,14 +82,19 @@ The physical layer therefore moves bits from one end of a link to the other.
 Once a standard copper cable is connected on both ends of network devices, it carries a constant electrical charge. Bits(1's and 0's) are sent across these network cables by a process called `modulation`.  
 Modulation is a way of varying the voltage of of an electrical charge moving across a cable. In computer networks this is referred to as `line coding`. It allows devices on either end of a link to understand that an electrical charge in one state is a zero and in another state is a one.  
   
-![job](https://user-images.githubusercontent.com/86722164/216045009-7cc78612-67fb-4c10-8ffd-f73b1bc46748.PNG)
+  ![job](https://user-images.githubusercontent.com/86722164/216045009- 7cc78612-67fb-4c10-8ffd-f73b1bc46748.PNG)  
 
   NETWORKING CABLES
-  Twisted pair cables 
+  Twisted pair cables  
+    
+  ![job](https://user-images.githubusercontent.com/86722164/216047278-78315e2d-b8b6-4a74-9d7f-b97c82865b54.PNG)
+
+  It is the most common type of cabling used for connecting computing 
+  devices
   It features a pair of copper wires that are twisted together. These 
   pairs act as a single conduit for information. Their twisted nature 
-  helps guard against electromagnetic interference and crosstalk from 
-  neighboring pairs.  
+  helps guard against `electromagnetic interference` and `crosstalk` 
+  from neighboring pairs.   
   A standard `cat6` cable has 8 wires consisting of 4 twisted pairs 
   inside a single `jacket`.  
   The number of pairs used depends on the transmission technology  
@@ -101,8 +106,32 @@ Modulation is a way of varying the voltage of of an electrical charge moving acr
   To ensure duplex communication, one or two pairs of the twisted 
   copper is reserved for communicating in one direction and one or two 
   pairs for the other direction.  
-In `full duplex` communication, devices on each end of the networking link can communicate with each other at the exact same time.  
-In `half duplex`, communication is possible in both directions but only one device at a time.
+  In `full duplex` communication, devices on each end of the 
+  networking link can communicate with each other at the exact same 
+  time.  
+  In `half duplex`, communication is possible in both directions but 
+  only one device at a time. 
+
+  NETWORK PORTS AND PATCH PANELS  
+  The final step of how our physical layer works takes place at the 
+  end points of the network links.  
+  Twisted pair cables are terminated with a plug that takes the 
+  individual internal wires and exposes them. The most common plug is 
+  called `RJ45` (Registered Jack).  
+  
+![job](https://user-images.githubusercontent.com/86722164/216049376-1e7c04f5-d2df-4ef3-8957-bcea7eb3ccea.PNG)
+
+  Network ports are directly attached to the devices that make up the 
+  the network.  
+  Switches would have many network ports because their purpose is to 
+  connect many devices but servers and desktops usually have one or 
+  two.  
+  Most network ports have two small LEDs. One is the link light and 
+  the other is the activity light. The link light will be lit when a 
+  cable is properly connected to two devices that are both powered 
+  on. The activity LED will flash when data is actively transmitted 
+  across the cable. On switches sometimes the same LED is used for 
+  both the link and activity status.
 
 2. DATA LINK LAYER  
 Deals with the transmission of data frames over a physical network.  
