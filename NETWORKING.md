@@ -76,12 +76,33 @@ Its consists of 7 layers each with a specific function.
 
 
 1. PHYSICAL LAYER  
-Represents the physical devices that interconnect computers such as cables, connectors and how data is transmitted through them e.g. electrical signals, light or radio signals.  
+Represents the physical devices that interconnect computers such as cables, connectors and the means of transmitting bits through them e.g. electrical signals, light or radio signals.  
+A bit is the smallest representation of data a computer can understand.  
+The physical layer therefore moves bits from one end of a link to the other.  
 Once a standard copper cable is connected on both ends of network devices, it carries a constant electrical charge. Bits(1's and 0's) are sent across these network cables by a process called `modulation`.  
-Modulation is a way of varying the voltage of of an electrical charge moving across a cable. In computer networks this is referred to as `line coding`.   
+Modulation is a way of varying the voltage of of an electrical charge moving across a cable. In computer networks this is referred to as `line coding`. It allows devices on either end of a link to understand that an electrical charge in one state is a zero and in another state is a one.  
+  
+![job](https://user-images.githubusercontent.com/86722164/216045009-7cc78612-67fb-4c10-8ffd-f73b1bc46748.PNG)
 
-TWISTED PAIR CABLE  
-It features a pair of copper wires
+  NETWORKING CABLES
+  Twisted pair cables 
+  It features a pair of copper wires that are twisted together. These 
+  pairs act as a single conduit for information. Their twisted nature 
+  helps guard against electromagnetic interference and crosstalk from 
+  neighboring pairs.  
+  A standard `cat6` cable has 8 wires consisting of 4 twisted pairs 
+  inside a single `jacket`.  
+  The number of pairs used depends on the transmission technology  
+  being used. These cables allow for `duplex` communication. This is 
+  the concept that information can flow in both directions across a 
+  cable like in a phone call.  
+  In `simplex` communication, the flow of information is 
+  unidirectional.  
+  To ensure duplex communication, one or two pairs of the twisted 
+  copper is reserved for communicating in one direction and one or two 
+  pairs for the other direction.  
+In `full duplex` communication, devices on each end of the networking link can communicate with each other at the exact same time.  
+In `half duplex`, communication is possible in both directions but only one device at a time.
 
 2. DATA LINK LAYER  
 Deals with the transmission of data frames over a physical network.  
