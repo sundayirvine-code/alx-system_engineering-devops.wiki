@@ -26,7 +26,37 @@ These networks also tend to use certain connectivity technologies, primarily [Et
 A WAN spans a large physical distance. The internet is the largest WAN, spanning the Earth.  
 A WAN is a geographically-dispersed collection of LANs. A network device called a router connects LANs to a WAN. In IP networking, the router maintains both a LAN address and a WAN address.  
  Most WANs (like the internet) aren't owned by a single organization. Instead, WANs exist under collective or distributed ownership and management.  
-WANs tend to use technology like [ATM](https://www.lifewire.com/asynchronous-transfer-mode-817942), [Frame Relay](https://www.lifewire.com/definition-of-frame-relay-817947), and [X.25](https://www.lifewire.com/x-25-816286) for connectivity over the longer distances.
+WANs tend to use technology like [ATM](https://www.lifewire.com/asynchronous-transfer-mode-817942), [Frame Relay](https://www.lifewire.com/definition-of-frame-relay-817947), and [X.25](https://www.lifewire.com/x-25-816286) for connectivity over the longer distances.  
+
+Residences typically employ one LAN and connect to the internet WAN through an internet service provider (ISP) using a broadband modem. The ISP provides a WAN IP address to the modem.  
+All computers on a home LAN can communicate directly with each other but must go through a central [network gateway](https://www.lifewire.com/definition-of-gateway-817891), typically a [broadband router](https://www.lifewire.com/what-is-a-broadband-router-816301), to reach the ISP and beyond.   
+
+#### OTHER TYPES OF NETWORKS  
+- Wireless Local Area Network: A LAN based on Wi-Fi wireless network 
+  technology.
+- Metropolitan Area Network: A network spanning a physical area larger 
+  than a LAN but smaller than a WAN, such as a city. A MAN is 
+  typically owned and operated by a single entity such as a government 
+  body or large corporation.
+- Campus Area Network: A network spanning multiple LANs but smaller 
+  than a MAN, such as on a university or local business campus.
+- Personal Area Network: A network that surrounds an individual. A 
+  wireless PAN (WPAN) might be created between Bluetooth devices.
+- Storage Area Network: Connects servers to data storage devices 
+  through technology like [Fibre Channel] 
+  (https://www.lifewire.com/definition-of-fibre-channel-816326).
+- System Area Network (also called Cluster Area Network, or CAN): 
+  Links high-performance computers with high-speed connections in a 
+  cluster configuration.
+- Passive Optical Local Area Network: A POLAN serves fiber by using 
+  fiber optic splitters to allow a single [optical fiber] 
+  (https://www.lifewire.com/fiber-optic-cable-817874) to serve 
+  multiple devices.  
+
+![NET](https://user-images.githubusercontent.com/86722164/216004620-784e8bdd-f7a8-4ad0-9363-52812c2f599e.PNG)
+
+***
+
 
 ### OSI MODEL   
 Stands for Open System Interconnection Model.  
