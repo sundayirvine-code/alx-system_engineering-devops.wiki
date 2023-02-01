@@ -55,7 +55,7 @@ All computers on a home LAN can communicate directly with each other but must go
 
 ![NET](https://user-images.githubusercontent.com/86722164/216004620-784e8bdd-f7a8-4ad0-9363-52812c2f599e.PNG)  
 
-#### THE INTERNET  
+### THE INTERNET  
 The internet is a global network of interconnected computer networks and devices that enables the exchange of information and communication between users. It was initially developed as a research project in the 1960s and has since grown into the world's largest and most widely used computer network.  
 
 The internet provides users with access to a vast array of information and services, including email, file sharing, online shopping, social media, and many others. It operates by using standardized communication protocols, such as TCP/IP (Transmission Control Protocol/Internet Protocol), to transmit data between devices.  
@@ -75,19 +75,18 @@ Its consists of 7 layers each with a specific function.
 ![o](https://user-images.githubusercontent.com/86722164/216009342-7195db2d-61c1-46e4-a822-20ad81358b7b.PNG)
 
 
-1. PHYSICAL LAYER  
+#### 1. PHYSICAL LAYER  
 Represents the physical devices that interconnect computers such as cables, connectors and the means of transmitting bits through them e.g. electrical signals, light or radio signals.  
 A bit is the smallest representation of data a computer can understand.  
 The physical layer therefore moves bits from one end of a link to the other.  
 Once a standard copper cable is connected on both ends of network devices, it carries a constant electrical charge. Bits(1's and 0's) are sent across these network cables by a process called `modulation`.  
 Modulation is a way of varying the voltage of of an electrical charge moving across a cable. In computer networks this is referred to as `line coding`. It allows devices on either end of a link to understand that an electrical charge in one state is a zero and in another state is a one.  
   
-  ![job](https://user-images.githubusercontent.com/86722164/216045009- 7cc78612-67fb-4c10-8ffd-f73b1bc46748.PNG)  
 
-  NETWORKING CABLES
-  Twisted pair cables  
+  ##### NETWORKING CABLES  
+  ###### Twisted pair cables  
     
-  ![job](https://user-images.githubusercontent.com/86722164/216047278-78315e2d-b8b6-4a74-9d7f-b97c82865b54.PNG)
+![job](https://user-images.githubusercontent.com/86722164/216047278-78315e2d-b8b6-4a74-9d7f-b97c82865b54.PNG)
 
   It is the most common type of cabling used for connecting computing 
   devices
@@ -112,7 +111,7 @@ Modulation is a way of varying the voltage of of an electrical charge moving acr
   In `half duplex`, communication is possible in both directions but 
   only one device at a time. 
 
-  NETWORK PORTS AND PATCH PANELS  
+  ##### NETWORK PORTS AND PATCH PANELS  
   The final step of how our physical layer works takes place at the 
   end points of the network links.  
   Twisted pair cables are terminated with a plug that takes the 
@@ -131,15 +130,46 @@ Modulation is a way of varying the voltage of of an electrical charge moving acr
   cable is properly connected to two devices that are both powered 
   on. The activity LED will flash when data is actively transmitted 
   across the cable. On switches sometimes the same LED is used for 
-  both the link and activity status.
+  both the link and activity status.  
+  Sometimes a network port isn't directly connected to a network device. These ports are generally connected to the network via cables ran through walls that eventually end at a patch panel. i.e. a device containing many network ports but does no other work.  
 
-2. DATA LINK LAYER  
+![patch](https://user-images.githubusercontent.com/86722164/216054626-7d1e47c5-4725-4b0b-b424-b6ee73e9a1ac.PNG)  
+
+Additional cables are run from the patch panel to switches, routers to provide network access to computers at the other end of those links.
+
+
+#### 2. DATA LINK LAYER  
 Deals with the transmission of data frames over a physical network.  
 This is where we introduce our first protocols( defining a common way in which signals can be interpreted so that network devices can communicate).  
-The protocols include:  
-- Ethernet   
-- Wireless Technology  
+The protocols include:
+ - Ethernet   
+ - Wireless Technology  
+ 
 This layer is responsible for getting data to nodes on the same network across a single link.  
+Ethernet is the protocol most widely used to send data across individual links.  
+The data link layer abstracts away the need for any other layers to care about the physical layer and what hardware is in use.  
+The Ethernet protocol uses a technique called Carrier Sense Multiple Access with Collision Detection `CSMA/CD` to solve the problem of a `collision domain`. A collision domain is a network segment where only one device can speak at a time because all data in the domain is sent to all domains connected to it.  
+It is used to determine when all the communication channels are clear and when a device is free to transmit data. When two or more computers try to send data at the same time, the computers detect the collision and stop sending data. Each device involved in the collision then waits a random interval of time before trying to send data again.   
+
+MAC ADDRESS   
+When a network segment is a collision domain, it means all devices on the segment receive all communication across the entire segment. we need a way to determine the node the transmission was meant for.  
+`MAC` - (Media Access Control) address is a globally unique identifier attached to an individual network interface.  
+It is a 48 bit number represented by 6 groupings of two hexadecimal numbers. Anoher way to represent each group of numbers in a MAC address is an octet(any number that can be represented by 8 bits).  
+It is split into 2 sections:
+  - `OUI`(Organizationally Unique Identifier): First 3 octets. They 
+    are assigned to individual hardware manufactures by 
+    `IEEE`(Institute of Electrical and Electronics Engineers). This is 
+    used to identify manufactures.
+  -  Vendor Assigned: Assigned by the manufacturer on condition that 
+    they assign each possible address once to keep all MAC addresses 
+    globally unique.  
+
+![patch](https://user-images.githubusercontent.com/86722164/216063540-d80a5208-9129-48a8-b3df-ee2d481c01c7.PNG)  
+
+Ethernet uses MAC addresses to ensure that the data it sends has both an address for the machine that sent the transmission and the the one the transmission was intended for.  
+
+MULTICAST, UNICAST & BROADCAST
+
   
 3. NETWORK (INTERNET) LAYER  
 Deals with routing data packets across different networks.  
