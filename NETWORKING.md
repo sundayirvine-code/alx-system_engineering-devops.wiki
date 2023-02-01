@@ -1,5 +1,32 @@
 ### INTRO  
 Networking is the practice of connecting computers and devices to share resources and exchange data.  
+A network is a group of interconnected devices, such as computers, servers, and other hardware that can share/ exchange data.  
+
+### TYPES OF NETWORKS   
+Networks can be classified based on their size and geographical spread.(scope/ scale) 
+LANs(Local Area Networks) are typically found in small areas such as homes or offices while WANs(Wide Area Networks) connect LANs and other networks over large distances.  
+- LAN: Local Area Network
+- WAN: Wide Area Network
+- WLAN: Wireless Local Area Network
+- MAN: Metropolitan Area Network
+- SCAN: Storage/ System/ Server/ Small Area Network
+- CAN: Campus/ Controller/ Cluster Area Network
+- PAN: Personal Area Network
+
+LAN and WAN are the two primary and best-known categories of area networks, while the others have emerged with technology advances. 
+ 
+![an](https://user-images.githubusercontent.com/86722164/216000870-fe4ab6e2-029a-42be-b83e-beee8524a292.PNG)  
+
+#### LAN  
+A LAN connects network devices over a relatively short distance. An office building, school, or home usually contains a single LAN, though sometimes one building may contain a few small LANs.    
+In addition to operating in a limited space, LANs are also typically owned, controlled, and managed by a single person or organization.   
+These networks also tend to use certain connectivity technologies, primarily [Ethernet](https://www.lifewire.com/what-is-ethernet-3426740) and [Token Ring](https://www.lifewire.com/what-is-token-ring-817952).
+
+#### WAN  
+A WAN spans a large physical distance. The internet is the largest WAN, spanning the Earth.  
+A WAN is a geographically-dispersed collection of LANs. A network device called a router connects LANs to a WAN. In IP networking, the router maintains both a LAN address and a WAN address.  
+ Most WANs (like the internet) aren't owned by a single organization. Instead, WANs exist under collective or distributed ownership and management.  
+WANs tend to use technology like [ATM](https://www.lifewire.com/asynchronous-transfer-mode-817942), [Frame Relay](https://www.lifewire.com/definition-of-frame-relay-817947), and [X.25](https://www.lifewire.com/x-25-816286) for connectivity over the longer distances.
 
 ### OSI MODEL   
 Stands for Open System Interconnection Model.  
@@ -33,9 +60,8 @@ A single node may be running multiple client and server applications e.g. you ma
 Sorts out which client and server programs are supposed to get the data. It ensures data gets to the right applications running on the nodes.  
 It does Segmentation, acknowledgement and multiplexing  
 Protocols include:  
- - TCP: Transmission Control Protocol. 
- - UDP: User Datagram Protocol
-
+  - TCP: Transmission Control Protocol. 
+  - UDP: User Datagram Protocol  
 TCP provides mechanisms that ensure data reliably delivered while UDP does not.   
 
 5. SESSION LAYER  
@@ -52,4 +78,6 @@ Protocols include:
  - SMTP: Simple Mail Transfer Protocol.
 
 
-![osi](https://user-images.githubusercontent.com/86722164/215997558-0932843c-1f03-4662-9be4-1246f7d5e02a.PNG)
+![osi](https://user-images.githubusercontent.com/86722164/215997558-0932843c-1f03-4662-9be4-1246f7d5e02a.PNG)  
+
+
