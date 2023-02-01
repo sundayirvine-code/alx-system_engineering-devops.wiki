@@ -53,7 +53,14 @@ All computers on a home LAN can communicate directly with each other but must go
   (https://www.lifewire.com/fiber-optic-cable-817874) to serve 
   multiple devices.  
 
-![NET](https://user-images.githubusercontent.com/86722164/216004620-784e8bdd-f7a8-4ad0-9363-52812c2f599e.PNG)
+![NET](https://user-images.githubusercontent.com/86722164/216004620-784e8bdd-f7a8-4ad0-9363-52812c2f599e.PNG)  
+
+#### THE INTERNET  
+The internet is a global network of interconnected computer networks and devices that enables the exchange of information and communication between users. It was initially developed as a research project in the 1960s and has since grown into the world's largest and most widely used computer network.  
+
+The internet provides users with access to a vast array of information and services, including email, file sharing, online shopping, social media, and many others. It operates by using standardized communication protocols, such as TCP/IP (Transmission Control Protocol/Internet Protocol), to transmit data between devices.  
+
+The internet is made up of a vast number of servers, routers, and other computer hardware connected to each other through a variety of physical and wireless communication links, such as fiber-optic cables, satellite connections, and Wi-Fi. This infrastructure enables users to access information and communicate with each other from virtually anywhere in the world.
 
 ***
 
@@ -62,10 +69,19 @@ All computers on a home LAN can communicate directly with each other but must go
 Stands for Open System Interconnection Model.  
 It is a model that describes how data is transmitted between devices on a network.  
 It provides a standard way of thinking about and understanding the different aspects of networking and helps network professionals troubleshoot and optimize their networks.  
-Its consists of 7 layers each with a specific function.  
+Its consists of 7 layers each with a specific function.   
+
+ 
+![o](https://user-images.githubusercontent.com/86722164/216009342-7195db2d-61c1-46e4-a822-20ad81358b7b.PNG)
+
 
 1. PHYSICAL LAYER  
-Represents the physical devices that interconnect computers such as cables, connectors and electrical signals.   
+Represents the physical devices that interconnect computers such as cables, connectors and how data is transmitted through them e.g. electrical signals, light or radio signals.  
+Once a standard copper cable is connected on both ends of network devices, it carries a constant electrical charge. Bits(1's and 0's) are sent across these network cables by a process called `modulation`.  
+Modulation is a way of varying the voltage of of an electrical charge moving across a cable. In computer networks this is referred to as `line coding`.   
+
+TWISTED PAIR CABLE  
+It features a pair of copper wires
 
 2. DATA LINK LAYER  
 Deals with the transmission of data frames over a physical network.  
