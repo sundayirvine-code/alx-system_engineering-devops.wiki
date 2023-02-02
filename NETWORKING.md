@@ -232,14 +232,15 @@ Network software is divided into:
  - Server: Answers the request for data  
 A single node may be running multiple client and server applications e.g. you may run an email and a web browser on your PC at the same time. Your email and web server software might also be running on the same server.  
 
-#### IP ADDRESS  
+##### IP ADDRESS  
+`12.34.56.78`  
 32 bit number made up of 4 octets. Each octet is described in decimal form from 0 - 255. This format is called `dotted decimal notation`.  
 IP addresses are distributed in large sections to various organizations and companies instead of being determined by the hardware vendors. e.g. IBM owns every single IP that has the number 9 as its first octet. If an internet router needs to send a data packet to the IP `9.0.0.1`, that router has to know how to get to one of IBM's routers that can the handle the rest of the delivery process.  
 IP addresses belong to networks and not devices attached to those networks.  
 The LAN is responsible for assigning IP addresses to to devices automatically though a process known as `DHCP` (Dynamic Host Configuration Protocol). An IP address assigned this way is called a `dynamic IP address`. `static IP addresses` must be configured on a node manually. In most cases, static IP addresses are reserved for servers and and networking devices while dynamic IP's are reserved for clients.  
 
-#### IP DATAGRAM & ENCAPSULATION  
-Under the IP protocol, a packet is usually referred to as an `IP Datagram`. A highly structured system of fields that are strictly defined.  
+##### IP DATAGRAM & ENCAPSULATION  
+Under the IP protocol, a packet is usually referred to as an `IP Datagram`. A highly structured series of fields that are strictly defined.  
 The primary sections of an IP datagram include:
 - Header
 - Payload  
@@ -247,13 +248,17 @@ The primary sections of an IP datagram include:
 ##### HEADER  
 Contains a lot of information as compared to the ethernet frame.  
 The fields include:  
+
+![patch](https://user-images.githubusercontent.com/86722164/216288482-84b754fc-609e-4538-afd8-025a60bc7240.PNG)
+
+  
 ###### VERSION FIELD  
 4 bits long  
 It indicates the version of IP being used. either `IPV4` or `IPV6`.  
 
 ###### HEADER LENGTH FIELD  
 4 bits long  
-Declares how long the the entire header is. This almost always 20 bytes when dealing with IPV4 (minimum length).  
+Declares how long the the entire header is. This almost always 20 bytes when dealing with IPV4 (minimum length of an IP header).  
 
 ###### SERVICE TYPE FIELD  
 8 bits long  
@@ -261,11 +266,11 @@ It can be used to describe details about the quality of service `(QoS)` technolo
 
 ###### TOTAL LENGTH FIELD  
 16 bits long  
-Indicates the IP datagram its attached to  
+Indicates the total length of the IP datagram its attached to  
 
 ###### IDENTIFICATION FIELD  
-16 bits long.  
-Used to group messages together.  
+16 bits long.    
+Has a 16 bit number used to group messages together.  
 IP datagrams have a fixed size. Since the total length field is 16 bits, the maximum size of a single datagram is `2^16 = 65,536`. If the total amount of data that needs to be sent is larger than what can fit in a single datagram, the network layer needs to split this data up into many individual packets. When this happens, the identification field is used so that the receiving end understands that every packet with the same value in the identification field is part of the same transmission.  
 
 ###### FLAG FIELD  
@@ -281,7 +286,7 @@ Contains values used by the receiving end to take all the parts of a fragmented 
 8 bits long  
 Indicates how many router hops a datagram can traverse before its thrown away.  
 Every time a datagram reaches a new router, that router decrements the TTL field by one. Once this value reaches 0, the router knows it doesn't have to forward the datagram any further.  
-This ensures that when there is a misconfiguration with routing that causes an endless loop, datagrams don't spend all eternity trying to reach the destination.  
+This ensures that if there is a misconfiguration with routing that causes an endless loop, datagrams don't spend all eternity trying to reach the destination.  
 
 ###### PROTOCOL FIELD  
 8 bits long.  
@@ -294,6 +299,7 @@ Since the TTL field has to be recomputed at each router that the datagram touche
 ###### SOURCE IP ADDRESS FIELD  
 32 bit field.  
 Contains the sender's IP address  
+An IP address is 32 bits long   
 
 ###### SOURCE IP ADDRESS FIELD  
 32 bit field.  
@@ -307,7 +313,10 @@ Its an optional field and is used to set the special characteristics for datagra
 A series of 0's used to ensure that the header is the correct total size since the options field is optional and variable in length.  
 
 The IP datagram forms the data payload section of the ethernet frame (Encapsulation).  
-The IP datagram also has a payload section which is the entirety of a `UDP` or `TCP` packet from the transport layer. 
+The IP datagram also has a payload section which is the entirety of a `UDP` or `TCP` packet from the transport layer.  
+
+![patch](https://user-images.githubusercontent.com/86722164/216293285-3314a8e2-766f-4b32-b4dd-8ad9eacee516.PNG)
+
  
 4. TRANSPORT LAYER  
 Sorts out which client and server programs are supposed to get the data. It ensures data gets to the right applications running on the nodes.  
