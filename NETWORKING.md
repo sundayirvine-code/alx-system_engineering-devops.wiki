@@ -315,10 +315,94 @@ A series of 0's used to ensure that the header is the correct total size since t
 The IP datagram forms the data payload section of the ethernet frame (Encapsulation).  
 The IP datagram also has a payload section which is the entirety of a `UDP` or `TCP` packet from the transport layer.  
 
-![patch](https://user-images.githubusercontent.com/86722164/216293285-3314a8e2-766f-4b32-b4dd-8ad9eacee516.PNG)
+![patch](https://user-images.githubusercontent.com/86722164/216293285-3314a8e2-766f-4b32-b4dd-8ad9eacee516.PNG)  
 
- 
-4. TRANSPORT LAYER  
+##### IP ADDRESS CLASSES  
+IP addresses can be split into two sections.  
+- Network ID
+- Host ID  
+`Address Class System` is a way of defining how the global IP address space is split up.   
+
+###### CLASS A  
+Addresses where the first octet is used for network ID and the last 3 are used for the host ID.  
+ Class A addresses have a default subnet mask of 255.0.0.0 and are used for large networks.   
+
+![patch](https://user-images.githubusercontent.com/86722164/216300880-29678806-c471-4407-a388-839739a83020.PNG)
+
+
+###### CLASS B  
+Addresses where the first 2 octets are used for the network ID and the last two are used for the host ID.  
+Class B addresses have a default subnet mask of 255.255.0.0 and are used for medium-sized networks.  
+
+![patch](https://user-images.githubusercontent.com/86722164/216301145-fdf4aabe-84c8-4e72-a08b-2d7e495176f8.PNG)
+
+
+###### CLASS C  
+Addresses where the first 3 octets are used for the network ID and the last octet is used for the host ID.  
+ Class C addresses have a default subnet mask of 255.255.255.0 and are used for small networks.  
+
+![patch](https://user-images.githubusercontent.com/86722164/216301356-7126dc1f-5b2f-421a-ab9c-04a98e566c63.PNG)
+
+
+Each address class represents a network of vastly different size. Class A network ha a total of 24 bits of host ID space that provide `2^24 = 16, 777,216` individual addresses. Class C network has only 8 bits of host ID space that provide `2^8 = 256` individual addresses.  
+You can tell the address class an IP address belongs to just by looking at it. If the very first bit of an IP address is a 0, it belongs to a class A network. If the first bits are 10, it belongs to a class B and if the first bits are 110, it belongs to a class C etc.  
+
+![patch](https://user-images.githubusercontent.com/86722164/216301990-d13b6ae9-0ba3-4356-acfd-1db3d3fa4073.PNG)  
+
+###### CLASS D  
+They are used for multicasting (how a single IP datagram can be sent to an entire network at once)  
+
+###### CLASS D  
+They are unassigned and used for testing purposes.  
+
+This class system has been replaced by a system called `CIDER` (Classless Interdomain Routing).  
+
+##### ADDRESS RESOLUTION PROTOCOL (ARP)  
+A protocol used to discover the hardware address of a node with a certain IP address.  
+Once an IP datagram has been fully formed, it needs to be encapsulated inside an ethernet frame. The transmitting device therefore needs a destination MAC address to complete the ethernet frame header.  
+Almost all network connected devices will retain a local `ARP table` i.e. a list of of IP addresses and the MAC addresses associated with them. If some data needs to be sent to a certain IP address, but this destination doesn't have an entry in the ARP table, the node that wants to send data sends a broadcast `ARP message` to the MAC broadcast address `FF:FF:FF:FF:FF:FF`. These kinds of broadcast ARP messages get delivered to all computers on the local network.  
+When the network interface that has been assigned the destination IP receives this broadcast, it sends back an `ARP response` that contains the MAC address of the destination device. The transmitting computer knows to put this in the destination MAC address field and the Ethernet frame is ready for delivery. It will also likely store this IP in its local ARP table so that no ARP broadcast is needed again.  
+ARP table entries generally expire after a short amount of time to ensure changes in the network are accounted for.  
+
+##### SUBNETTING  
+It is the process of taking a large network and splitting it up into many individual and smaller sub-networks (subnets).  
+Address classes give us a way to break the global IP space into discrete networks.  
+Class A networks for example, provide us with 16,777,216 individual IPs. This is way too many devices to connect to a router. With subnets, you can split your large network up to many smaller networks each with its own `gateway router` serving as the `ingress` and `egress` for each subnet.   
+
+##### SUBNET MASK  
+In a world with subnetting, some bits that would normally be used for the host ID are actually used for the `subnet ID`. At the internet level, core routers only care about the network ID and use this to send the datagram along to the appropriate gateway to that network. That gateway router has some additional information that it can use to to send the datagram along to the destination machine or the next router in the path to get there. Finally the host ID is used by the last router to deliver the datagram to the intended recipient machine.  
+Subnet IDs are calculated via a `subnet mask`.  
+Just like an IP address, subnet masks are 32 bit numbers that are normally written out as 4 octets in decimal.  
+A subnet mask is a binary number with 2 sections:  
+- Mask - Beginning part that is a string of 1's.(subnet ID)  
+  It tells us what we can ignore when computing a host ID. But tells 
+  the router what part has the subnet ID
+- The part with all 0's tells us what to keep.  
+
+Using:  
+IP  = `   9    .   100  .   100  .   100  `  
+IP  = `00001001.01100100.01100100.01100100`  
+SM  = `11111111.11111111.11111111.00000000`  
+SM  = `   255  .   255  .   255  .   0    `
+
+The IP is a class A Network therefore the first octet(9) is used for the network ID leaving us with the last 3 octets.  
+Take those 3 octets of the IP and imagine them against the last 3 octets of the mask in binary.  
+The numbers in the remaining IP octets that have a corresponding 1 in the subnet mask are the subnet ID while those with a corresponding 0 are the host ID.  
+The size of a subnet is entirely defined by its subnet mask. With a subnet mask of `255.255.255.0`, we know that only the last octet is available for host IDs regardless of what size the network and subnet IDs are. In general a subnet can usually contain two less than the total number of host IDs available. For the above subnet mask, only numbers 1-254 are available for assignment to a host as 0 is generally not used and 255 is reserved as a broadcast address for the subnet. This subnet mask has its boundaries at the entire octet  
+Example 2:  
+Using:  
+IP  = `   9    .   100  .   100  .   100  `  
+IP  = `00001001.01100100.01100100.01100100`  
+SM  = `11111111.11111111.11111111.11100000`  
+SM  = `   255  .   255  .   255  .   224  `
+
+This leaves us with 5 bits of host ID address space `2^5 = 32` addresses.  
+Since the subnet mask has twenty seven  1's and five 0's, a shorthand way to write the subnet mask would be `/27`.  
+The entire IP and subnet mask can be written as `9.100.100.100/27`.  
+
+
+
+#### 4. TRANSPORT LAYER  
 Sorts out which client and server programs are supposed to get the data. It ensures data gets to the right applications running on the nodes.  
 It does Segmentation, acknowledgement and multiplexing  
 Protocols include:  
