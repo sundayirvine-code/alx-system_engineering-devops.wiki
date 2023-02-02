@@ -219,7 +219,7 @@ This data is then sent across a link and received at the other end where all var
 Ethernet reports data integrity but doesn't do data recovery.  
 
 
-3. NETWORK (INTERNET) LAYER  
+#### 3. NETWORK (INTERNET) LAYER  
 Deals with routing data packets across many different networks as opposed to a single network segment (LAN).  
 On a LAN, nodes can communicate with each other through MAC addresses. This works well on small scale as switches can quickly learn the MAC address connected to each of the ports.  
 MAC addresses aren't orders in any way so there is no way of knowing where on the planet a certain MAC address might be. at one point in time therefore it is not ideal for communicating across great distances.  
