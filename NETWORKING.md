@@ -151,10 +151,10 @@ The data link layer abstracts away the need for any other layers to care about t
 The Ethernet protocol uses a technique called Carrier Sense Multiple Access with Collision Detection `CSMA/CD` to solve the problem of a `collision domain`. A collision domain is a network segment where only one device can speak at a time because all data in the domain is sent to all domains connected to it.  
 It is used to determine when all the communication channels are clear and when a device is free to transmit data. When two or more computers try to send data at the same time, the computers detect the collision and stop sending data. Each device involved in the collision then waits a random interval of time before trying to send data again.   
 
-MAC ADDRESS   
+##### MAC ADDRESS   
 When a network segment is a collision domain, it means all devices on the segment receive all communication across the entire segment. we need a way to determine the node the transmission was meant for.  
 `MAC` - (Media Access Control) address is a globally unique identifier attached to an individual network interface.  
-It is a 48 bit number represented by 6 groupings of two hexadecimal numbers. Anoher way to represent each group of numbers in a MAC address is an octet(any number that can be represented by 8 bits).  
+It is a 48 bit number represented by 6 groupings of two hexadecimal numbers. Another way to represent each group of numbers in a MAC address is an octet(any number that can be represented by 8 bits).  
 It is split into 2 sections:
   - `OUI`(Organizationally Unique Identifier): First 3 octets. They 
     are assigned to individual hardware manufactures by 
@@ -168,12 +168,62 @@ It is split into 2 sections:
 
 Ethernet uses MAC addresses to ensure that the data it sends has both an address for the machine that sent the transmission and the the one the transmission was intended for.  
 
-MULTICAST, UNICAST & BROADCAST
+##### MULTICAST, UNICAST & BROADCAST (ETHERNET TRANSMISSIONS)    
+A unicast transmission is always meant for just one receiving address at the ethernet level. This is done by looking at a special bit in the destination MAC address. If the least significant bit in the octet of the destination address is set to 0, it means that the ethernet frame is only intended for the destination address. The ethernet frame would be sent to all devices on the collision domain but only received and processed by the intended destination.  
+If the least significant bit in the first octet of the destination address is set to one, it means that you are dealing with a multicast frame. The ethernet frame would be sent to all devices on the LAN but it will be accepted and discarded based on a criteria other than their own MAC address.  
+In broadcast, the ethernet frame is sent to all devices on the LAN. This is accomplished by using a special destination known as a `broadcast address`. The ethernet broadcast address is all Fs. `FF:FF:FF:FF:FF:FF`. These are used so that devices can know more about each other.  
+
+##### DISECTING THE ETHERNET FRAME.  
+`Data packet`- an all encompassing word term that represents any single set of binary data sent across a network link.  
+It is not tied to any layer or technology.  
+Data packets at the ethernet level(Data Link Layer) are called `Ethernet frames`.  
+Almost all sections of the ethernet frame are mandatory and of fixed size.  
+
+![patch](https://user-images.githubusercontent.com/86722164/216263772-95c23078-2425-4149-bb85-9a500cd7772a.PNG)
 
   
+###### PREAMBLE  
+8 bytes(64 bits) long and can be split into two sections.
+- 7 bytes - alternating 1's and 0's.  
+  They act partially as a buffer between frames. They can also be used 
+  by the network interface to synchronize the internal clock used to 
+  regulate the speed at which they send data.
+- Last byte(SFD) - Start Frame delimiter.  
+  It signals to a receiving device that the preamble is over and that 
+  the actual frame contents will now follow.   
+
+###### DESTINATIN MAC ADDRESS   
+6 bytes long.  
+It is the hardware address of the intended recipient.  
+
+###### SOURCE MAC ADDRESS  
+6 bytes long.  
+It is the hardware address of where the frame originated.  
+
+###### ETHERTYPE FIELD  
+16 bits long.  
+It is used to describe the protocol of the contents of the frame.  
+Sometimes instead of the Ether type field, you could have what we call a `VLAN` header which indicates the frame is a VLAN frame. If a VLAN header is present, the EtherType field follows it.  
+VLAN stand for Virtual LAN. It is a logical grouping of network devices that behave as if they are on their own separate network, even though they may be physically located on the same network segment. VLANs are used to segment a network into smaller, more manageable broadcast domains. They can be used to improve network security, performance, and scalability. VLANs can be used to separate different departments, projects, or applications within an organization. For example, a VLAN can be created for the accounting department, another for the marketing department, and another for the IT department. This allows each department to have its own virtual network segment, with its own broadcast domain and network addresses.  
+
+###### PAYLOAD  
+46 - 1500 bytes long   
+This is the actual data being transported. This is everything that is not the header. 
+It contains the data from higher layers such as the network, transport and application layers.  
+
+###### FRAME CHECK SEQUENCE (FCS)  
+4 bytes(32 bit) number that represents a checksum value for the entire frame. It is calculated by performing a cyclical redundancy check against the frame.  
+A Cyclical Redundancy Check (CRC) done against a set of data should always return the same checksum value. The receiving end uses it to infer if it received uncorrupted data.  
+When a device gets ready to send an ethernet frame, it collects all the above data and performs a CRC against the data and attaches the resulting checksum number as the Frame Check Sequence at the end of a frame.  
+This data is then sent across a link and received at the other end where all various fields of the ethernet frame are collected and the receiving side performs a CRC against this data. If the checksum computed by the receiving end doesn't match the checksum in the frame check sequence field, the data is thrown out. Its then up to a protocol on a higher layer to determine if the data should be re-transmitted.  
+Ethernet reports data integrity but doesn't do data recovery.  
+
+
 3. NETWORK (INTERNET) LAYER  
-Deals with routing data packets across different networks.  
-It allows different networks to communicate through devices called `routers`.  
+Deals with routing data packets across many different networks as opposed to a single network segment (LAN).  
+On a LAN, nodes can communicate with each other through MAC addresses. This works well on small scale as switches can quickly learn the MAC address connected to each of the ports.  
+MAC addresses aren't orders in any way so there is no way of knowing where on the planet a certain MAC address might be. at one point in time therefore it is not ideal for communicating across great distances.  
+The network layer allows different networks to communicate through devices called `routers`.  
 A collection of different networks connected together through routers is called `internetwork` and the famous one being the `internet`.  
 The protocol in this layer is the `Internet Protocol (IP)`. It is responsible for getting data from one node to another. 
 This layer also deals with the determination of the best path and addressing.  
@@ -181,6 +231,83 @@ Network software is divided into:
  - Client: Initiates a request for data
  - Server: Answers the request for data  
 A single node may be running multiple client and server applications e.g. you may run an email and a web browser on your PC at the same time. Your email and web server software might also be running on the same server.  
+
+#### IP ADDRESS  
+32 bit number made up of 4 octets. Each octet is described in decimal form from 0 - 255. This format is called `dotted decimal notation`.  
+IP addresses are distributed in large sections to various organizations and companies instead of being determined by the hardware vendors. e.g. IBM owns every single IP that has the number 9 as its first octet. If an internet router needs to send a data packet to the IP `9.0.0.1`, that router has to know how to get to one of IBM's routers that can the handle the rest of the delivery process.  
+IP addresses belong to networks and not devices attached to those networks.  
+The LAN is responsible for assigning IP addresses to to devices automatically though a process known as `DHCP` (Dynamic Host Configuration Protocol). An IP address assigned this way is called a `dynamic IP address`. `static IP addresses` must be configured on a node manually. In most cases, static IP addresses are reserved for servers and and networking devices while dynamic IP's are reserved for clients.  
+
+#### IP DATAGRAM & ENCAPSULATION  
+Under the IP protocol, a packet is usually referred to as an `IP Datagram`. A highly structured system of fields that are strictly defined.  
+The primary sections of an IP datagram include:
+- Header
+- Payload  
+
+##### HEADER  
+Contains a lot of information as compared to the ethernet frame.  
+The fields include:  
+###### VERSION FIELD  
+4 bits long  
+It indicates the version of IP being used. either `IPV4` or `IPV6`.  
+
+###### HEADER LENGTH FIELD  
+4 bits long  
+Declares how long the the entire header is. This almost always 20 bytes when dealing with IPV4 (minimum length).  
+
+###### SERVICE TYPE FIELD  
+8 bits long  
+It can be used to describe details about the quality of service `(QoS)` technologies. These are services that allow routers to make decisions about which IP datagram may be more important than others.  
+
+###### TOTAL LENGTH FIELD  
+16 bits long  
+Indicates the IP datagram its attached to  
+
+###### IDENTIFICATION FIELD  
+16 bits long.  
+Used to group messages together.  
+IP datagrams have a fixed size. Since the total length field is 16 bits, the maximum size of a single datagram is `2^16 = 65,536`. If the total amount of data that needs to be sent is larger than what can fit in a single datagram, the network layer needs to split this data up into many individual packets. When this happens, the identification field is used so that the receiving end understands that every packet with the same value in the identification field is part of the same transmission.  
+
+###### FLAG FIELD  
+Used to indicate if a datagram is allowed to be fragmented or to indicate that the datagram has already been fragmented.  
+`Fragmentation` is the process of taking a single IP datagram and splitting it up into several smaller datagrams.  
+Different networks could define deferent sizes of what an IP datagram is allowed to be.  
+If a datagram has to cross from a network allowing a larger datagram size to one with a smaller datagram size, the datagram would have to be fragmented into smaller ones.   
+
+###### FRAGMENTATION OFFSET FIELD  '
+Contains values used by the receiving end to take all the parts of a fragmented packet and put them back together in the correct order.  
+
+###### TTL (TIME TO LIVE) FIELD  
+8 bits long  
+Indicates how many router hops a datagram can traverse before its thrown away.  
+Every time a datagram reaches a new router, that router decrements the TTL field by one. Once this value reaches 0, the router knows it doesn't have to forward the datagram any further.  
+This ensures that when there is a misconfiguration with routing that causes an endless loop, datagrams don't spend all eternity trying to reach the destination.  
+
+###### PROTOCOL FIELD  
+8 bits long.  
+Contains data about what transport layer protocol is being used. Either `TCP` or `UDP`.  
+
+###### HEADER CHECKSUM FIELD  
+A checksum of the contents of the entire IP datagram header. Functions very much like the ethernet checksum field.  
+Since the TTL field has to be recomputed at each router that the datagram touches, the checksum field necessarily changes too.  
+
+###### SOURCE IP ADDRESS FIELD  
+32 bit field.  
+Contains the sender's IP address  
+
+###### SOURCE IP ADDRESS FIELD  
+32 bit field.  
+Contains the receiver's IP address  
+
+###### IP OPTIONS FIELD  
+Variable in length.  
+Its an optional field and is used to set the special characteristics for datagrams primarily used for testing purposes.  
+
+###### PADDING FIELD  
+A series of 0's used to ensure that the header is the correct total size since the options field is optional and variable in length.  
+
+The IP datagram forms the data payload section of the ethernet frame (Encapsulation).  
+The IP datagram also has a payload section which is the entirety of a `UDP` or `TCP` packet from the transport layer. 
  
 4. TRANSPORT LAYER  
 Sorts out which client and server programs are supposed to get the data. It ensures data gets to the right applications running on the nodes.  
