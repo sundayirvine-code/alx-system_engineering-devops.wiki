@@ -52,18 +52,47 @@ Note: The format of the prompt string is specified using special escape sequence
 
 In the Linux terminal, you can move the cursor in the command line using the following keyboard shortcuts:
 
-#### CURSOR MOVEMENTS
+#### KEYBOARD SHORTCUTS
 
 - `Left arrow` - Move the cursor one character to the left.
 - `Right arrow` - Move the cursor one character to the right.
-- `Ctrl + A` - Move the cursor to the beginning of the line.
-- `Ctrl + E` - Move the cursor to the end of the line.
+- `Ctrl + A` or `Home` - Move the cursor to the beginning of the line.
+- `Ctrl + E` or `End` - Move the cursor to the end of the line.
 - `Ctrl + U` - Delete the text from the cursor to the beginning of the line.
 - `Ctrl + K` - Delete the text from the cursor to the end of the line.
 - `Ctrl + W` - Delete the word to the left of the cursor.
 - `Alt + B` - Move the cursor one word to the left.
+- `Ctrl + B` - Go back one character
 - `Alt + F` - Move the cursor one word to the right.
-- `Up arrow` & `Down arrow` - provides command history  
+- `Ctrl + F` - Move forward one character
+- `Up arrow` & `Down arrow` - provides command history
+- `Tab`: Autocomplete a command or file name.
+- `Ctrl + W` - cut the word before the cursor, adding it to the 
+   clipboard
+- `Ctrl + K`: Cut the part of the line after the cursor, adding it to 
+   the clipboard.
+- Ctrl + U`: Cut the part of the line before the cursor, adding it to 
+   the clipboard.
+- `Ctrl + Y`: Paste the last thing you cut from the clipboard. The y 
+   here stands for “yank”.
+- `Ctrl + L`: Clear the terminal screen.
+- `Ctrl + C`: Interrupt the current process or stop a running command.
+- `Ctrl + D`: Log out of the current session or exit a running shell.
+- `Ctrl + Z`: Suspend the current process and move it to the 
+   background. To return the process to the foreground later, use the 
+   `fg process_name` command. 
+- `Ctrl + S`: Stop all output to the screen. This is particularly 
+   useful when running commands with a lot of long, verbose output, 
+   but you don’t want to stop the command itself with `Ctrl + C`.
+- `Ctrl + Q: Resume output to the screen after stopping it with 
+   `Ctrl + S`.
+- `Alt + U`: Capitalize every character from the cursor to the end of 
+   the current word, converting the characters to upper case.
+- `Alt + L`: Uncapitalize every character from the cursor to the end 
+   of the current word, converting the characters to lower case.
+- `Alt + C`: Capitalize the character under the cursor. Your cursor 
+   will move to the end of the current word.
+
 
 Most Linux distributions remember the last 1,000 commands by default.   
 
@@ -73,7 +102,7 @@ For example, in the Gnome Terminal, you can turn mouse focus on and off by press
 Double clicking on a word copies it and pressing the middle mouse button will cause the text to be pasted at the cursor location.  
 `Ctrl + C` & `Ctrl + V` don't perform copy and paste in the terminal window. They have different meanings that were assigned to them before the release of Ms Windows.  
 `Ctrl + C` is used to interrupt or terminate the current process, while `Ctrl + V` is used to insert a control character into the terminal.   
-To copy and paste text in the terminal, you typically use keyboard shortcuts or mouse operations. For example, you can use Ctrl + Shift + C to copy selected text and Ctrl + Shift + V to paste the text from the clipboard.   
+To copy and paste text in the terminal, you typically use keyboard shortcuts or mouse operations. For example, you can use `Ctrl + Shift + C` to copy selected text and `Ctrl + Shift + V` to paste the text from the clipboard.   
 
 To end a terminal session, you can use one of the following methods:  
 - Close the terminal window - Click the close button on the terminal window to close the session.
@@ -538,7 +567,7 @@ In Linux, you can identify a command in the following ways:
   5. File formats  
 
   to refer to a specific section:  
-  ``
+  ```
   man 5 passwd
   ```  
 
