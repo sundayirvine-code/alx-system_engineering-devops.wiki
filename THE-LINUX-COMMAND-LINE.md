@@ -8,8 +8,9 @@ The average Linux system has literally thousands of programs you can employ on t
 ### THE SHELL  
  This is a program that takes keyboard commands ad passes them to the operating system to carry out. 
 Almost all Linux distributions supply a shell program from the GNU project called `bash`. (Bourne-Again-SHell).  
-Bash is an enhanced replacement of `sh`, the original Unix shell program written by Steve Bourne.  
-#### TERMINAL EMULATORS  
+Bash is an enhanced replacement of `sh`, the original Unix shell program written by Steve Bourne. 
+ 
+#### Terminal Emulators  
 A terminal emulator is a program that allows a user to interact with the command line shell of an operating system such as Linux, through a graphical user interface (GUI).  
 Terminal emulators provide features such as multiple tabs, customizable color schemes, and the ability to copy and paste.  
 Some porpular terminal emulators for Linux include:  
@@ -52,13 +53,14 @@ Note: The format of the prompt string is specified using special escape sequence
 
 In the Linux terminal, you can move the cursor in the command line using the following keyboard shortcuts:
 
-#### KEYBOARD SHORTCUTS
+#### Keyboard Shortcuts
 
 - `Left arrow` - Move the cursor one character to the left.
 - `Right arrow` - Move the cursor one character to the right.
 - `Ctrl + A` or `Home` - Move the cursor to the beginning of the line.
 - `Ctrl + E` or `End` - Move the cursor to the end of the line.
-- `Ctrl + U` - Delete the text from the cursor to the beginning of the line.
+- `Ctrl + U` - Delete the text from the cursor to the beginning of the 
+   line.
 - `Ctrl + K` - Delete the text from the cursor to the end of the line.
 - `Ctrl + W` - Delete the word to the left of the cursor.
 - `Alt + B` - Move the cursor one word to the left.
@@ -84,7 +86,7 @@ In the Linux terminal, you can move the cursor in the command line using the fol
 - `Ctrl + S`: Stop all output to the screen. This is particularly 
    useful when running commands with a lot of long, verbose output, 
    but you don’t want to stop the command itself with `Ctrl + C`.
-- `Ctrl + Q: Resume output to the screen after stopping it with 
+- `Ctrl + Q`: Resume output to the screen after stopping it with 
    `Ctrl + S`.
 - `Alt + U`: Capitalize every character from the cursor to the end of 
    the current word, converting the characters to upper case.
@@ -96,7 +98,7 @@ In the Linux terminal, you can move the cursor in the command line using the fol
 
 Most Linux distributions remember the last 1,000 commands by default.   
 
-#### MICE & FOCUS  
+#### Mice & Focus  
 In a terminal, the mouse focus refers to whether the mouse cursor is active and can be used to select and paste text. Some terminal emulators allow you to turn the mouse focus on and off using a keyboard shortcut or a menu option.  
 For example, in the Gnome Terminal, you can turn mouse focus on and off by pressing Ctrl + Shift + M. When mouse focus is on, you can use the mouse to select text, copy it to the clipboard, and paste it into the terminal. When mouse focus is off, the mouse cursor is inactive and you cannot use it to select or paste text.  
 Double clicking on a word copies it and pressing the middle mouse button will cause the text to be pasted at the cursor location.  
@@ -153,8 +155,9 @@ The storage devices are mounted(attached) at various points on the tree accordin
 At any given time we are inside a single directory, we can see the files and sub directories  contained in the directory and the pathway to the directory above us. (`parent directory`)  
 The directory we are currently standing in is called the `current working directory`.  
 When we first log in to our system/ start our terminal emulator session, our current working directory is set to our `home directory`.  
-Each user account is given it's own home directory and its the only place a regular user is allowed to write files.  
-##### PATHNAME  
+Each user account is given it's own home directory and its the only place a regular user is allowed to write files.   
+
+##### Pathname  
 A pathname is a string of characters that specify the location of a file or directory in a file system.  
 We specify pathnames in one of two ways:  
 - Absolute path name: Begins with the root directory and follows the 
@@ -167,7 +170,7 @@ We specify pathnames in one of two ways:
   `/home/user/documents/file.txt`.  
 In general if we don't specify a pathname to something, the working directory is assumed.  
 
-##### SHORTCUTS  
+##### Shortcuts  
 - `cd` - changes the working directory to your home directory. 
 - `cd -` - changes the working directory to the previous working directory.
 - `cd ~ user_name` - changes the working directory to the home directory of the specified user. (user_name).  
@@ -192,7 +195,7 @@ Examples:
 We can change the output format to reveal more detail.  
 `ls -l` - change the output to long format.
 
-##### OPTIONS AND ARGUMENTS  
+##### Options & Arguments  
 Commands are often followed by one or more options that modify their behavior and further by one or more arguments(items upon which the command acts).  
 Options are also called `flags` and are usually single letters preceded by a hyphen `-` or words(long options) preceded by two dashes `--`.    
 Arguments can be filenames, directories, numbers or other data.  
@@ -228,7 +231,7 @@ File creation time, also known as `birth time`, is the time when a file was firs
 File modification time, also known as `mtime`, is the time when a file's content or metadata was last changed.
 In general, file modification time changes more frequently than file creation time and is often used to determine the "freshness" of a file. On some file systems, file creation time is not preserved when a file is copied, moved, or backed up, making file modification time a more reliable indicator of a file's history.  
 
-#### THE LONG FORMAT  
+#### The Long Format  
 Also known as the detailed format for the `ls` command.  
 It provides additional information about each file or directory in the output. It is specified using the `-l` option.  
 When using the long format, each file or directory is displayed on a separate line and the following fields are shown for each:  
@@ -243,12 +246,12 @@ When using the long format, each file or directory is displayed on a separate li
 ![ls -l](https://user-images.githubusercontent.com/86722164/215476631-077062fb-0fc1-4268-b3ed-8094c5e478d3.PNG)  
 `-` indicates a file while `d` indicates directory in the permission field.  
 
-#### DETERMINING FILE TYPE  
+#### Determining File Type  
 Filenames in Linux are not required to reflect the file's contents. The `file` command is used to determine a file's type. When invoked, the command will print a brief description of the file's contents.
 
 ![ls -l](https://user-images.githubusercontent.com/86722164/215478610-2020f9ee-f160-4515-9b44-23c6eb233e4c.PNG)  
 
-#### VIEWING FILE CONTENTS  
+#### Viewing File Contents  
 Throughout our Linux system, there are many files that contain human readable text. Text is a simple one-to-one mapping of characters to numbers. Each character translating to one byte of data.  
 The reason for examining files is because many of them contain system settings called `configuration files`, are stored in text format. Being able tor read them gives insight about how the system works. Also, some of the programs that the system uses called `scripts` are stored in this format too.  
 1. `cat` - It displays the contents of the file in the terminal. 
@@ -280,7 +283,7 @@ Less allows us to scroll up and down through a multi page file.
 To exit `less` press `q`.    
 There are other commands, like `sed`, `awk`, and `grep` that can also be used for this purpose, but they are more advanced and can be used for more complex tasks.  
 
-##### COMMANDS USED WITH LESS  
+##### Commands Used With `Less`  
 - Page down: Press the `Space` key to move one page down in the file.
 - Page up: Press the `b` key to move one page up in the file.
 - Line down: Press the `Down arrow key` to move one line down in the file.
@@ -343,7 +346,7 @@ Examples:
   - `[:space:]` matches any whitespace character like space, tab and 
     newline.  
 
-#### CREATE DIRECTORIES   
+#### Creating Directories   
 To create a directory in Linux, you can use the `mkdir` command. Here's the syntax:  
 ```
 mkdir directory_name
@@ -358,7 +361,7 @@ By default, `mkdir` will only create a single directory level. To create nested 
 mkdir -p path/to/nested/directories
 ```  
 
-#### COPY FILES AND DIRECTORIES  
+#### Copying Files & Directories  
 To copy files and directories in Linux, you can use the `cp` command. Here's the basic syntax for copying a single file:  
 ```
 cp source_file destination_file
@@ -369,7 +372,7 @@ cp -r source_directory destination_directory
 ```  
 Note that if the destination is an existing directory, the source directory and its contents will be copied into the destination directory as a subdirectory. If the destination is an existing file, the `cp` command will overwrite the file with the source directory, effectively replacing it with a copy of the source directory.   
 
-##### OPTIONS USED WITH `CP`  
+##### Options Used With `cp`  
 - `-a` or `--archive` - This option is equivalent to `-dpR`, and it 
   preserves the original file attributes, including the owner, 
   permissions, timestamps, and links. Normally, copies take on default 
@@ -424,7 +427,7 @@ Note that if the destination is an existing directory, the source directory and 
   cp --no-clobber file.txt new_file.txt
   ```   
 
-#### MOVING & RENAMING FILES AND DIRECTORIES  
+#### Moving & Renaming   
 The `mv` command allows you to rename and move files/ directories to a different directory.   
 For example, to move the file `file.txt` from the current directory to the directory `/tmp`, you would run:  
 
@@ -449,7 +452,7 @@ mv dir1 new_dir
 ```  
 Note that if the destination is an existing directory, it will be overwritten by the source directory. If the destination is a directory, the source file will be moved into that directory.  \
 
-#### REMOVE FILES AND DIRECTORIES   
+#### Removing Files & Directories   
 To remove files and directories in Linux, you can use the `rm` command. Here's the basic syntax for removing a file:  
 ```
 rm file...
@@ -459,7 +462,7 @@ Here's the basic syntax for removing a directory:
 rm -r directory...
 ```   
 
-##### OPTIONS USED WITH `RM`  
+##### Options used with `rm`  
 -`-f` or `--force`: Forces the removal of files and directories and 
   suppresses error messages.
 - `-i` or `--interactive`: Prompts the user before removing each file 
@@ -471,7 +474,7 @@ rm -r directory...
 
 Note that the `rm` command is a powerful and dangerous command, as it permanently deletes files and directories. Be careful when using it, and make sure you are deleting the correct files and directories. You can use the `-i` or `--interactive` option to prompt the user before removing each file or directory. You can optionally test with `ls` to see which files to be deleted.
 
-#### CREATING LINKS  
+### LINKS    
 In Linux, there are two types of links you can create: `hard links` and `symbolic`(soft) links.  
 A hard link creates a new directory entry for an existing file. This means that the file will appear in multiple locations, but it is actually the same file and any changes made to one hard link will affect all of the other hard links.  
 Here's the basic syntax for creating a hard link:  
@@ -487,7 +490,7 @@ By default every file has has a single hard link that gives the file its name. W
 Symbolic links were created to overcome the limitations of hard links. They work by creating a special type of file that contains a text pointer to the referenced file or directory. If we write something to the symbolic link, the referenced file is written to. However, when we delete a symbolic link only the link is deleted. If the file is deleted before the link, the link will exist but will point to nothing. In this case the link is said to be broken. `ls` will display broken links in a color to distinguish them. A leading `l` in a file listing shows its a symbolic link.    
 In summary, hard links provide a direct link to the original file, while symbolic links provide a link to a target file or directory through a special file.   
 
-##### DIFFERENCES:  
+##### Hard Vs Symbolic Links    
 | Hard Links | Symbolic Links |
 | ---------- | -------------- |
 | Creates a new directory entry for an existing file | Creates a special file that points to another file or directory. |
@@ -497,8 +500,8 @@ In summary, hard links provide a direct link to the original file, while symboli
 | The hard link and the original file will have the same permissions and ownership.| The symbolic link can have different permissions and ownership than the target file | 
 | Cannot reference a file outside its own file system (same disk partition) |  
 
-### WORKING WITH COMMANDS
-#### TYPES OF COMMANDS  
+### WORKING WITH COMMANDS  
+#### Types of Commands    
 - Built-in commands: These are commands that are built into the shell 
   and executed directly by the shell without having to launch a 
   separate executable file. Examples of built-in commands include 
@@ -520,7 +523,7 @@ In summary, hard links provide a direct link to the original file, while symboli
  `vi`, `firefox`, and `mysql`.
 - Alias - Commands that we define ourselves built from other commands.  
 
-#### IDENTIFYING COMMANDS  
+#### Identifying Commands    
 In Linux, you can identify a command in the following ways:  
 - Using the `which` command: The which command is used to locate a 
   command in the system's PATH. It works only for executable programs. 
@@ -549,7 +552,7 @@ In Linux, you can identify a command in the following ways:
   command ls
   ```   
 
-#### COMMAND DOCUMENTATION   
+#### Command Documentation     
 - Using the `man` command: The `man` (manual) command is used to 
   display the manual pages for a command. The manual pages provide 
   detailed information about the command, including its options and 
@@ -613,7 +616,8 @@ In Linux, you can identify a command in the following ways:
   The number in parentheses indicates the section of the manual where 
   the command's manual page can be found.
 
-- Alias  
+#### Alias  
+- `alias`  
   An alias in Linux is a way to create a custom shortcut for a 
   command. An alias allows you to run a command using a different name 
   or with different options. Aliases are defined in the shell 
