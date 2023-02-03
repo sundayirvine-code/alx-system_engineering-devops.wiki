@@ -386,9 +386,85 @@ Note that if the destination is an existing directory, the source directory and 
   overwritten. The original contents of new_file.txt will be preserved 
   in the backup copy.
 
-- `--no-clobber` - This option prevents existing files from being overwritten.  If a file with the same name already exists in the destination directory, the `cp` command will not overwrite it, and will instead exit with an error message.  
+- `--no-clobber` - This option prevents existing files from being 
+  overwritten.  If a file with the same name already exists in the 
+  destination directory, the `cp` command will not overwrite it, and 
+  will instead exit with an error message.  
+
+  ```
+  cp --no-clobber file.txt new_file.txt
+  ```   
+
+#### MOVING & RENAMING FILES AND DIRECTORIES  
+The `mv` command allows you to rename and move files/ directories to a different directory.   
+For example, to move the file `file.txt` from the current directory to the directory `/tmp`, you would run:  
 
 ```
-cp --no-clobber file.txt new_file.txt
+mv file.txt /tmp
+```  
+To rename the file `file.txt` to `new_file.txt`, you would run:  
+
+```
+mv file.txt new_file.txt
 ``` 
+Note that if the destination is an existing file, it will be overwritten by the source file. If the destination is a directory, the source file will be moved into that directory.
+
+ 
+to move the directory `dir1` from the current directory to the directory `/tmp`, you would run:  
+```
+mv dir1 /tmp
+```  
+To rename the directory `dir1` to `new_dir`, you would run:  
+```
+mv dir1 new_dir
+```  
+Note that if the destination is an existing directory, it will be overwritten by the source directory. If the destination is a directory, the source file will be moved into that directory.  \
+
+#### REMOVE FILES AND DIRECTORIES   
+To remove files and directories in Linux, you can use the `rm` command. Here's the basic syntax for removing a file:  
+```
+rm file...
+```  
+Here's the basic syntax for removing a directory:  
+```
+rm -r directory...
+```   
+
+##### OPTIONS USED WITH `RM`  
+-`-f` or `--force`: Forces the removal of files and directories and 
+  suppresses error messages.
+- `-i` or `--interactive`: Prompts the user before removing each file 
+  or directory.
+- `-r` or `--recursive`: Removes the contents of directories 
+  recursively.
+- `-v` or `--verbose`: Prints the name of each file or directory as it 
+  is removed.
+
+Note that the `rm` command is a powerful and dangerous command, as it permanently deletes files and directories. Be careful when using it, and make sure you are deleting the correct files and directories. You can use the `-i` or `--interactive` option to prompt the user before removing each file or directory. You can optionally test with `ls` to see which files to be deleted.
+
+#### CREATING LINKS  
+In Linux, there are two types of links you can create: `hard links` and `symbolic`(soft) links.  
+A hard link creates a new directory entry for an existing file. This means that the file will appear in multiple locations, but it is actually the same file and any changes made to one hard link will affect all of the other hard links.  
+Here's the basic syntax for creating a hard link:  
+```
+ln source_file hard_link
+```  
+A symbolic link, on the other hand, is a special file that points to another file or directory. When you access a symbolic link, the system will follow the link to the target file or directory.  
+Here's the basic syntax for creating a symbolic link:  
+```
+ln -s target_file symbolic_link
+```  
+By default every file has has a single hard link that gives the file its name. When we list a directory with hard links, we will see no special indication of the link as they are indistinguishable from the files themselves. When a hard link is deleted, the link is removed but the contents of the file itself continue to exist until all links to the file are deleted.  
+Symbolic links were created to overcome the limitations of hard links. They work by creating a special type of file that contains a text pointer to the referenced file or directory. If we write something to the symbolic link, the referenced file is written to. However, when we delete a symbolic link only the link is deleted. If the file is deleted before the link, the link will exist but will point to nothing. In this case the link is said to be broken. `ls` will display broken links in a color to distinguish them.  
+In summary, hard links provide a direct link to the original file, while symbolic links provide a link to a target file or directory through a special file.   
+
+##### DIFFERENCES:  
+| Hard Links | Symbolic Links |
+| ---------- | -------------- |
+| Creates a new directory entry for an existing file | Creates a special file that points to another file or directory. |
+| The hard link and the original file are essentially the same file, and any changes made to one will affect the other| The symbolic link and the target file are not the same file, and changes made to the target file will not affect the symbolic link. |
+| A hard link cannot be created for a directory. | A symbolic link can be created for a file or a directory. |
+| The hard link and the original file have the same inode number (`ls -il`), which means they share the same data on the file system. | The symbolic link and the target file have different inode numbers, which means they are separate entities on the file system. |
+| The hard link and the original file will have the same permissions and ownership.| The symbolic link can have different permissions and ownership than the target file | 
+| Cannot reference a file outside its own file system (same disk partition) |
 
