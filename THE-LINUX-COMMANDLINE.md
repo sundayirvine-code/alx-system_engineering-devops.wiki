@@ -455,7 +455,7 @@ Here's the basic syntax for creating a symbolic link:
 ln -s target_file symbolic_link
 ```  
 By default every file has has a single hard link that gives the file its name. When we list a directory with hard links, we will see no special indication of the link as they are indistinguishable from the files themselves. When a hard link is deleted, the link is removed but the contents of the file itself continue to exist until all links to the file are deleted.  
-Symbolic links were created to overcome the limitations of hard links. They work by creating a special type of file that contains a text pointer to the referenced file or directory. If we write something to the symbolic link, the referenced file is written to. However, when we delete a symbolic link only the link is deleted. If the file is deleted before the link, the link will exist but will point to nothing. In this case the link is said to be broken. `ls` will display broken links in a color to distinguish them.  
+Symbolic links were created to overcome the limitations of hard links. They work by creating a special type of file that contains a text pointer to the referenced file or directory. If we write something to the symbolic link, the referenced file is written to. However, when we delete a symbolic link only the link is deleted. If the file is deleted before the link, the link will exist but will point to nothing. In this case the link is said to be broken. `ls` will display broken links in a color to distinguish them. A leading `l` in a file listing shows its a symbolic link.    
 In summary, hard links provide a direct link to the original file, while symbolic links provide a link to a target file or directory through a special file.   
 
 ##### DIFFERENCES:  
@@ -466,5 +466,142 @@ In summary, hard links provide a direct link to the original file, while symboli
 | A hard link cannot be created for a directory. | A symbolic link can be created for a file or a directory. |
 | The hard link and the original file have the same inode number (`ls -il`), which means they share the same data on the file system. | The symbolic link and the target file have different inode numbers, which means they are separate entities on the file system. |
 | The hard link and the original file will have the same permissions and ownership.| The symbolic link can have different permissions and ownership than the target file | 
-| Cannot reference a file outside its own file system (same disk partition) |
+| Cannot reference a file outside its own file system (same disk partition) |  
 
+#### TYPES OF COMMANDS  
+- Built-in commands: These are commands that are built into the shell 
+  and executed directly by the shell without having to launch a 
+  separate executable file. Examples of built-in commands include 
+  `cd`, `pwd`, `echo`, and `exit`.
+- `External commands`: These are commands that are executed by 
+  launching a separate executable file. Examples of external commands 
+  include `ls`, `cat`, `cp`, and `rm`.
+- Scripts/ Executable program: These are files that contain a series 
+  of commands that can be executed as a single unit. Scripts can be 
+  written in various scripting languages, such as `shell scripts`, 
+ `Perl scripts`, and `Python scripts`.
+- System commands: These are commands that are used to manage system 
+ resources, such as process management, file system management, and 
+ network management. Examples of system commands include `ps`, `kill`, 
+ `mount`, and `ifconfig`.
+- Application commands: These are commands that are specific to a 
+  particular application, such as a text editor, a web browser, or a 
+ database management system. Examples of application commands include 
+ `vi`, `firefox`, and `mysql`.
+- Alias - Commands that we define ourselves built from other commands.  
+
+#### IDENTIFYING COMMANDS  
+In Linux, you can identify a command in the following ways:  
+- Using the `which` command: The which command is used to locate a 
+  command in the system's PATH. It works only for executable programs. 
+  For example, to find the location of the ls command, you can run:  
+  ```
+  which ls
+
+  #output: /usr/bin/ls
+  ```  
+
+- Using the `type` command: The type command is similar to the `which` 
+  command and can be used to display information about a command, such 
+  as whether it is a built-in command, an external command, or an 
+  alias. For example, to display information about the ls command, you 
+  can run:  
+  ```
+  type ls
+
+  #output: ls is aliased to `ls -F --color=auto --show-control-chars'
+  ```  
+- Using the `command` command: The command command is used to run an 
+  external command, bypassing any aliases or shell functions with the 
+  same name. For example, to run the external `ls` command, you can 
+  run:  
+  ``
+  command ls
+  ```   
+
+#### COMMAND DOCUMENTATION   
+- Using the `man` command: The `man` (manual) command is used to 
+  display the manual pages for a command. The manual pages provide 
+  detailed information about the command, including its options and 
+  usage. For example, to display the manual page for the `ls` command, 
+  you can run:  
+  ```
+  man ls
+  ```    
+
+  Man page organization:  
+  1. User commands 
+  2. Programming interface for kernel system calls
+  3. Programming interface for the C library  
+  4. Special files such as device nodes and drivers.
+  5. File formats  
+
+  to refer to a specific section:  
+  ``
+  man 5 passwd
+  ```  
+
+- Using the `--help` option: Many commands in Linux provide a `--help` 
+  option that displays a brief summary of the command's options and 
+  usage. For example, to display the help information for the `ls` 
+  command, you can run:  
+  ```
+  ls --help
+  ```
+
+- Using the `info` command: The info command provides an alternative 
+ to the man command, and displays the documentation for a command in a 
+ more user-friendly format. For example, to display the information 
+ for the `ls` command, you can run:  
+  ```
+  info ls
+  ```
+- The `apropos` command in Linux is used to search for a keyword in 
+  the manual pages of installed commands. The `apropos` command 
+  searches for the keyword in the short descriptions of the manual 
+  pages, and provides a list of commands that may be related to the 
+  keyword.
+  Here's an example of using the apropos command to search for 
+  commands related to the word "copy":  
+  ```
+  apropos copy
+  ```  
+
+  The first field in each line of output is the name of the man page 
+  and the second field is the section.   
+
+- The `whatis` command in Linux is used to display a brief description 
+  of a command. It searches the manual page database and displays the 
+  first line of the manual page for a command. The `whatis` command is 
+  a quick and easy way to get a general idea of what a command does, 
+  without having to view the entire manual page.  
+  ```
+  whatis ls
+
+  #output: ls (1) - list directory contents
+  ```  
+  The number in parentheses indicates the section of the manual where 
+  the command's manual page can be found.
+
+- Alias  
+  An alias in Linux is a way to create a custom shortcut for a 
+  command. An alias allows you to run a command using a different name 
+  or with different options. Aliases are defined in the shell 
+  configuration file, such as `~/.bashrc` for the bash shell, and are 
+  loaded automatically each time you start a new shell session.  
+  Here's an example of how to create an alias for the ls command:  
+  ```
+  alias ll='ls -l'
+  ```  
+  `ll` will now list the contents of the current directory in long 
+  format.  
+  To remove an alias, the `unalias` command is used  
+  ```
+  unalias ll
+  ```  
+  To see all aliases defined in the environment, use the `alias` 
+  command with no arguments.  
+  when we define aliases on the command line, they vanish after the 
+  shell session ends.  
+  If you want to make an alias permanent, you need to add it to the 
+  shell configuration file, such as `~/.bashrc` for the bash shell. 
