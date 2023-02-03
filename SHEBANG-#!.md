@@ -1,4 +1,4 @@
-The shebang (#!) is the first line of a script file that specifies the interpreter that should be used to run the script. It's a special line that begins with the characters #!, followed by the path to the interpreter executable.  
+The shebang `(#!)` is the first line of a script file that specifies the interpreter that should be used to run the script. It's a special line that begins with the characters `#!`, followed by the path to the interpreter executable.  
 For example, if you have a script written in Python, the shebang line would look like this:  
 ```
 #!/usr/bin/env python
