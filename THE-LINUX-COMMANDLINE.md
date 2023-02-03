@@ -468,6 +468,7 @@ In summary, hard links provide a direct link to the original file, while symboli
 | The hard link and the original file will have the same permissions and ownership.| The symbolic link can have different permissions and ownership than the target file | 
 | Cannot reference a file outside its own file system (same disk partition) |  
 
+### WORKING WITH COMMANDS
 #### TYPES OF COMMANDS  
 - Built-in commands: These are commands that are built into the shell 
   and executed directly by the shell without having to launch a 
