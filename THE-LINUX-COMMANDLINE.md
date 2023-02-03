@@ -294,7 +294,8 @@ Examples:
   `ls *.txt` - lists all files ending with .txt  
 - `?` - matches a single character.  
   `file?.txt` - matches files like file1.txt  
-- `[ ]` - matches a range of characters  
+- `[ ]` - matches a range of characters/ any one of the characters 
+   enclosed within the brackets 
   `file[0-9].txt` matches files file0.txt, file1.txt, etc.
 - `[! ]` - matches any character that is not in the specified range.   
   `file[!0-9].txt` matches files filea.txt, fileb.txt, etc.  
@@ -303,11 +304,91 @@ Examples:
 - `[[:class:]]` - matches a character that is a member of the 
    specified class  
    the most commonly used character classes in Linux:
-  - `[:alnum:]` matches any alphanumeric character.
+  - `[:alnum:]` matches any alphanumeric character(letters and 
+    digits).
   - `[:alpha:]` matches any alphabetical character.
   - `[:digit:]` matches any digit.
   - `[:lower:]` matches any lowercase character.
   - `[:upper:]` matches any uppercase character.
   - `[:punct:]` matches any punctuation character.
-  - `[:space:]` matches any whitespace character.
+  - `[:space:]` matches any whitespace character like space, tab and 
+    newline.  
+
+#### CREATE DIRECTORIES   
+To create a directory in Linux, you can use the `mkdir` command. Here's the syntax:  
+```
+mkdir directory_name
+```  
+You can also create multiple directories at once by specifying multiple names separated by spaces:  
+
+```
+mkdir dir1 dir2 dir3
+```  
+By default, `mkdir` will only create a single directory level. To create nested directories, you can use the `-p` option, which will create all intermediate directories as needed:   
+```
+mkdir -p path/to/nested/directories
+```  
+
+#### COPY FILES AND DIRECTORIES  
+To copy files and directories in Linux, you can use the `cp` command. Here's the basic syntax for copying a single file:  
+```
+cp source_file destination_file
+```  
+To copy a directory and its contents, you need to use the `-r` or `--recursive` option:  
+```
+cp -r source_directory destination_directory
+```  
+Note that if the destination is an existing directory, the source directory and its contents will be copied into the destination directory as a subdirectory. If the destination is an existing file, the `cp` command will overwrite the file with the source directory, effectively replacing it with a copy of the source directory.   
+
+##### OPTIONS USED WITH `CP`  
+- `-a` or `--archive` - This option is equivalent to `-dpR`, and it 
+  preserves the original file attributes, including the owner, 
+  permissions, timestamps, and links. Normally, copies take on default 
+  attributes of the user performing the copy.
+- `-f` or `--force` - This option overwrites existing files and 
+  suppress warnings, but it doesn't prompt for confirmation.
+- `-i` or `--interactive` - This option prompts for confirmation 
+  before overwriting existing files.
+- `-r` or `--recursive` - This option allows you to copy directories 
+  recursively, including all of their contents.
+- `-v` or `--verbose` - This option provides verbose output, showing the names of files as they are copied.
+- `-u` or `--update` - This option only copies files that either don't 
+  exist or are newer than the existing corresponding files in the 
+  destination directory.
+- `-t` or `--target-directory` - This option  allows you to specify 
+  the target directory where you want to copy the files.  
+
+  ```
+  cp -t target_directory source_file(s)
+  ```  
+  Note that when using the -t option, the target directory must be 
+  specified before the source files.  
+- `-s` or `--symbolic-link` - This option creates symbolic links 
+  instead of copying files.  
+ 
+  ```
+  cp -s source_file symbolic_link
+  ```  
+  Note that symbolic links are similar to shortcuts or aliases, and 
+  they point to the original file instead of creating a copy. When you 
+  modify the original file, the changes will be reflected in the 
+  symbolic link as well.
+
+- `-b` or `--backup` - This option makes backup copies of existing 
+  files before they are overwritten. The backup copy is named with a 
+  suffix specified by the `version-control` option. By default, the 
+  suffix is `~`.  
+  ```
+  cp -b file.txt new_file.txt
+  ```  
+  Note that if the file new_file.txt already exists, a backup copy 
+  named new_file.txt~ will be created before the original file is 
+  overwritten. The original contents of new_file.txt will be preserved 
+  in the backup copy.
+
+- `--no-clobber` - This option prevents existing files from being overwritten.  If a file with the same name already exists in the destination directory, the `cp` command will not overwrite it, and will instead exit with an error message.  
+
+```
+cp --no-clobber file.txt new_file.txt
+``` 
 
