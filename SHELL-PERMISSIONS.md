@@ -57,9 +57,11 @@ The `chmod` command can also be used to control the access permissions for direc
 - `w` - Allows files within the directory to be created, deleted, or renamed if the `x` attribute is also set.
 - `x` - Allows a directory to be entered i.e. `cd dir`.  
 Here are some useful settings for directories:  
-| Value | Meaning |
-| ----- | ------- |
-| 777   | `rwxrwxrwx`. No restrictions on permissions. Anybody may list files, create new files in the directory and delete files in the directory. Generally not a good setting. |
-| 755 | `rwxr-xr-x` The directory owner has full access. All others may list the directory, but cannot create files nor delete them. This setting is common for directories that you wish to share with other users. |
-| 700 | `rwx------`. The directory owner has full access. Nobody else has any rights. This setting is useful for directories that only the owner may use and must be kept private from others. |
+| Value  | Meaning |
+| ------------- | ------------- |
+| 777 |`rwxrwxrwx`. No restrictions on permissions. Anybody may list files, create new files in the directory and delete files in the directory. Generally not a good setting.  |
+| 755  | `rwxr-xr-x` The directory owner has full access. All others may list the directory, but cannot create files nor delete them. This setting is common for directories that you wish to share with other users.  |
+| 700  | `rwx------`. The directory owner has full access. Nobody else has any rights. This setting is useful for directories that only the owner may use and must be kept private from others.  |
+
+
 
